@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
@@ -25,15 +26,26 @@
                         pastelBlue: '#d4f0fc',
                         pastelPurple: '#dfd3c3',
                         cuteCream: '#fdfbf7',
+                        pastelCream: '#fdfbf7',
                     }
                 }
             }
+        }
+    </script>
+    <script>
+        if (localStorage.getItem('piket-theme') === 'dark') {
+            document.documentElement.classList.add('dark');
         }
     </script>
     <style>
         body {
             font-family: 'Nunito', sans-serif;
             background: linear-gradient(135deg, #a8e6cf 0%, #dcedc1 35%, #ffd3b6 70%, #ffaaa5 100%);
+            background-attachment: fixed;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+        html.dark body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #111827 100%);
             background-attachment: fixed;
         }
         h1, h2, h3, .font-cute {
@@ -47,15 +59,27 @@
             border: 3px solid #4a5568;
             box-shadow: 5px 5px 0px #4a5568;
             border-radius: 2rem;
+            transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        html.dark .card-cute {
+            border-color: #475569;
+            box-shadow: 5px 5px 0px #020617;
         }
         .btn-cute {
             border: 2px solid #4a5568;
             box-shadow: 3px 3px 0px #4a5568;
             transition: all 0.1s ease;
         }
+        html.dark .btn-cute {
+            border-color: #475569;
+            box-shadow: 3px 3px 0px #020617;
+        }
         .btn-cute:active {
             transform: translate(2px, 2px);
             box-shadow: 1px 1px 0px #4a5568;
+        }
+        html.dark .btn-cute:active {
+            box-shadow: 1px 1px 0px #020617;
         }
         /* Floating animations */
         @keyframes float {
@@ -68,65 +92,76 @@
         }
     </style>
 </head>
-<body class="min-h-screen text-gray-700 p-4 sm:p-6 md:p-8 flex flex-col items-center">
+<body class="min-h-screen text-gray-700 dark:text-slate-200 p-4 sm:p-6 md:p-8 flex flex-col items-center">
+
+    <!-- Tombol Mode Gelap / Terang -->
+    <div class="w-full max-w-xl flex justify-end mb-3">
+        <button onclick="toggleTheme()" id="theme-toggle" class="btn-cute px-4 py-2 rounded-full font-cute text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-gray-800 dark:text-amber-300 flex items-center gap-2 hover:scale-105 transition-transform">
+            <i id="theme-icon" class="fa-solid fa-moon"></i>
+            <span id="theme-label">Mode Gelap</span>
+        </button>
+    </div>
 
     <!-- Notifikasi Box Kustom -->
-    <div id="toast" class="fixed top-5 right-5 z-50 transform translate-x-full transition-transform duration-300 bg-white border-3 border-gray-700 p-4 rounded-2xl shadow-[4px_4px_0px_#4a5568] flex items-center space-x-3">
+    <div id="toast" class="fixed top-5 right-5 z-50 transform translate-x-full transition-transform duration-300 bg-white dark:bg-slate-800 border-3 border-gray-700 dark:border-slate-600 p-4 rounded-2xl shadow-[4px_4px_0px_#4a5568] dark:shadow-[4px_4px_0px_#020617] flex items-center space-x-3">
         <div id="toast-icon" class="text-2xl">🎉</div>
         <div>
-            <h4 id="toast-title" class="font-cute text-base">Berhasil!</h4>
-            <p id="toast-msg" class="text-xs text-gray-600">Pesan notifikasi di sini.</p>
+            <h4 id="toast-title" class="font-cute text-base dark:text-slate-100">Berhasil!</h4>
+            <p id="toast-msg" class="text-xs text-gray-600 dark:text-slate-300">Pesan notifikasi di sini.</p>
         </div>
     </div>
 
     <!-- Header Aplikasi -->
     <header class="text-center mb-8 max-w-2xl">
-        <div class="inline-block bg-white px-4 py-1 rounded-full border-2 border-gray-700 shadow-[2px_2px_0px_#4a5568] mb-3 text-sm font-bold text-emerald-600 floating-icon">
+        <div class="inline-block bg-white dark:bg-slate-800 px-4 py-1 rounded-full border-2 border-gray-700 dark:border-slate-600 shadow-[2px_2px_0px_#4a5568] dark:shadow-[2px_2px_0px_#020617] mb-3 text-sm font-bold text-emerald-600 dark:text-emerald-400 floating-icon">
             ✨ Bersih Itu Sehat & Menyenangkan! ✨
         </div>
-        <h1 class="text-4xl sm:text-5xl font-bold text-gray-800 drop-shadow-sm mb-2">
+        <h1 class="text-4xl sm:text-5xl font-bold text-gray-800 dark:text-slate-100 drop-shadow-sm mb-2">
             Piket Ceria 🧹🌸
         </h1>
-        <p class="text-sm sm:text-base font-semibold text-gray-700 bg-white/70 backdrop-blur-sm px-6 py-2 rounded-2xl border-2 border-gray-700 shadow-[3px_3px_0px_#4a5568] inline-block">
+        <p class="text-sm sm:text-base font-semibold text-gray-700 dark:text-slate-200 bg-white/70 dark:bg-slate-800/80 backdrop-blur-sm px-6 py-2 rounded-2xl border-2 border-gray-700 dark:border-slate-600 shadow-[3px_3px_0px_#4a5568] dark:shadow-[3px_3px_0px_#020617] inline-block">
             Aplikasi pengingat tugas piket harian paling imut & anti lupa!
         </p>
     </header>
 
     <!-- Menu Navigasi Tab -->
-    <div class="flex space-x-3 mb-6">
-        <button onclick="switchTab('today')" id="btn-today" class="btn-cute px-5 py-2.5 rounded-xl font-cute bg-pastelGreen text-gray-800 text-sm sm:text-base font-bold flex items-center gap-2">
+    <div class="flex flex-wrap justify-center gap-3 mb-6">
+        <button onclick="switchTab('today')" id="btn-today" class="btn-cute px-5 py-2.5 rounded-xl font-cute bg-pastelGreen dark:bg-emerald-700 text-gray-800 dark:text-white text-sm sm:text-base font-bold flex items-center gap-2">
             <i class="fa-solid fa-broom"></i> Hari Ini
         </button>
-        <button onclick="switchTab('history')" id="btn-history" class="btn-cute px-5 py-2.5 rounded-xl font-cute bg-white text-gray-800 text-sm sm:text-base font-bold flex items-center gap-2">
+        <button onclick="switchTab('history')" id="btn-history" class="btn-cute px-5 py-2.5 rounded-xl font-cute bg-white dark:bg-slate-800 text-gray-800 dark:text-slate-200 text-sm sm:text-base font-bold flex items-center gap-2">
             <i class="fa-solid fa-clock-rotate-left"></i> Riwayat Piket
         </button>
-        <button onclick="switchTab('manage')" id="btn-manage" class="btn-cute px-5 py-2.5 rounded-xl font-cute bg-white text-gray-800 text-sm sm:text-base font-bold flex items-center gap-2">
+        <button onclick="switchTab('manage')" id="btn-manage" class="btn-cute px-5 py-2.5 rounded-xl font-cute bg-white dark:bg-slate-800 text-gray-800 dark:text-slate-200 text-sm sm:text-base font-bold flex items-center gap-2">
             <i class="fa-solid fa-users-gear"></i> Atur Petugas
+        </button>
+        <button onclick="switchTab('santri')" id="btn-santri" class="btn-cute px-5 py-2.5 rounded-xl font-cute bg-white dark:bg-slate-800 text-gray-800 dark:text-slate-200 text-sm sm:text-base font-bold flex items-center gap-2">
+            <i class="fa-solid fa-user-graduate"></i> Data Santri
         </button>
     </div>
 
     <!-- Konten Utama: TAB HARI INI -->
     <main id="tab-today" class="w-full max-w-xl space-y-6">
         <!-- Kotak Hari Ini -->
-        <div class="card-cute bg-white p-6 sm:p-8 relative overflow-hidden">
+        <div class="card-cute bg-white dark:bg-slate-800 p-6 sm:p-8 relative overflow-hidden">
             <!-- Dekorasi Ikon Latar -->
             <div class="absolute -right-6 -bottom-6 text-9xl opacity-10 pointer-events-none">
                 <i class="fa-solid fa-spray-can-sparkles"></i>
             </div>
 
             <div class="flex justify-between items-center mb-4">
-                <span id="current-date-badge" class="bg-pastelYellow border-2 border-gray-700 px-3 py-1 rounded-full text-xs font-bold font-cute">
+                <span id="current-date-badge" class="bg-pastelYellow dark:bg-amber-900/60 dark:text-amber-200 border-2 border-gray-700 dark:border-slate-600 px-3 py-1 rounded-full text-xs font-bold font-cute">
                     📅 Senin, 26 Oktober 2026
                 </span>
-                <span class="text-xs bg-pastelPink border-2 border-gray-700 px-3 py-1 rounded-full font-bold font-cute animate-pulse">
+                <span class="text-xs bg-pastelPink dark:bg-rose-900/60 dark:text-rose-200 border-2 border-gray-700 dark:border-slate-600 px-3 py-1 rounded-full font-bold font-cute animate-pulse">
                     🔔 Waktunya Piket!
                 </span>
             </div>
 
-            <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-2 font-cute">
+            <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 dark:text-slate-100 mb-2 font-cute">
                 Petugas Piket Hari Ini 🌟
             </h2>
-            <p class="text-xs sm:text-sm text-gray-600 mb-6">
+            <p class="text-xs sm:text-sm text-gray-600 dark:text-slate-300 mb-6">
                 Yuk, semangat bersihkan kelas/ruanganmu biar makin nyaman dipakai! Jangan lupa sapu & buang sampah ya. 😉
             </p>
 
@@ -135,38 +170,63 @@
                 <!-- Data dirender dinamis via JS -->
             </div>
 
-            <!-- Tombol Aksi Selesai -->
-            <button onclick="completeTodayPiket()" class="w-full py-3 bg-pastelGreen btn-cute font-cute text-lg font-bold rounded-2xl flex items-center justify-center gap-2 hover:bg-emerald-300">
-                <i class="fa-solid fa-circle-check"></i> Tandai Piket Hari Ini Selesai! ✨
-            </button>
+            <!-- Tombol Rotasi Otomatis, Acak, & Aksi Selesai -->
+            <div class="space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button onclick="rotateTodayPiketNext()" class="w-full py-2.5 bg-pastelBlue dark:bg-sky-800 text-gray-800 dark:text-white btn-cute font-cute text-sm sm:text-base font-bold rounded-2xl flex items-center justify-center gap-2 hover:bg-sky-200 dark:hover:bg-sky-700">
+                        <i class="fa-solid fa-forward-step"></i> Putar Piket Selanjutnya ⏭️
+                    </button>
+                    <button onclick="randomizeTodayPiket()" class="w-full py-2.5 bg-pastelYellow dark:bg-amber-700 text-gray-800 dark:text-white btn-cute font-cute text-sm sm:text-base font-bold rounded-2xl flex items-center justify-center gap-2 hover:bg-amber-200 dark:hover:bg-amber-600">
+                        <i class="fa-solid fa-dice"></i> Acak Jenis Piket 🎲
+                    </button>
+                </div>
+                <button onclick="completeTodayPiket()" class="w-full py-3 bg-pastelGreen dark:bg-emerald-700 dark:text-white btn-cute font-cute text-lg font-bold rounded-2xl flex items-center justify-center gap-2 hover:bg-emerald-300 dark:hover:bg-emerald-600">
+                    <i class="fa-solid fa-circle-check"></i> Tandai Piket Hari Ini Selesai! ✨
+                </button>
+            </div>
+        </div>
+
+        <!-- Kartu Kata Penyemangat & Hadits Kebersihan -->
+        <div class="card-cute bg-pastelPurple/60 dark:bg-indigo-950/80 p-6">
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+                <h3 class="font-cute text-lg font-bold flex items-center gap-2 text-gray-800 dark:text-indigo-100">
+                    <i class="fa-solid fa-book-quran text-emerald-600 dark:text-emerald-400"></i> Penyemangat Piket & Hadits ✨
+                </h3>
+                <button onclick="nextMotivationQuote()" class="btn-cute bg-white dark:bg-slate-800 text-gray-800 dark:text-amber-300 text-xs px-3 py-1 rounded-xl font-cute font-bold hover:scale-105 transition-transform flex items-center gap-1">
+                    <i class="fa-solid fa-arrows-rotate"></i> Ganti Kutipan
+                </button>
+            </div>
+            <div id="motivation-card-body" class="space-y-3">
+                <!-- Dirender via JS -->
+            </div>
         </div>
 
         <!-- Kartu Manfaat Singkat -->
-        <div class="card-cute bg-pastelBlue p-6">
-            <h3 class="font-cute text-lg font-bold mb-3 flex items-center gap-2">
+        <div class="card-cute bg-pastelBlue dark:bg-sky-950/80 p-6">
+            <h3 class="font-cute text-lg font-bold mb-3 flex items-center gap-2 dark:text-sky-100">
                 <i class="fa-solid fa-lightbulb text-yellow-500"></i> Kenapa Harus Piket Tepat Waktu?
             </h3>
-            <ul class="text-xs sm:text-sm space-y-2 font-medium">
-                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-600"></i> Ruangan bersih bikin pikiran jernih dan tenang.</li>
-                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-600"></i> Melatih rasa tanggung jawab dan kerja sama tim.</li>
-                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-600"></i> Terhindar dari denda atau teguran pengurus! 🤭</li>
+            <ul class="text-xs sm:text-sm space-y-2 font-medium dark:text-slate-200">
+                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-600 dark:text-emerald-400"></i> Ruangan bersih bikin pikiran jernih dan tenang.</li>
+                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-600 dark:text-emerald-400"></i> Melatih rasa tanggung jawab dan kerja sama tim.</li>
+                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-600 dark:text-emerald-400"></i> Terhindar dari denda atau teguran pengurus! 🤭</li>
             </ul>
         </div>
     </main>
 
     <!-- Konten Utama: TAB RIWAYAT (HISTORY) -->
     <main id="tab-history" class="w-full max-w-xl space-y-6 hidden">
-        <div class="card-cute bg-white p-6 sm:p-8">
+        <div class="card-cute bg-white dark:bg-slate-800 p-6 sm:p-8">
             <div class="flex justify-between items-center mb-6">
                 <div>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 font-cute">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 dark:text-slate-100 font-cute">
                         Riwayat Piket 📜
                     </h2>
-                    <p class="text-xs sm:text-sm text-gray-600">
+                    <p class="text-xs sm:text-sm text-gray-600 dark:text-slate-300">
                         Rekam jejak kehadiran dan pelaksanaan tugas hari-hari sebelumnya.
                     </p>
                 </div>
-                <button onclick="resetHistory()" class="btn-cute bg-pastelPink text-xs px-3 py-1.5 rounded-xl font-cute font-bold hover:bg-red-200">
+                <button onclick="resetHistory()" class="btn-cute bg-pastelPink dark:bg-rose-800 dark:text-rose-100 text-xs px-3 py-1.5 rounded-xl font-cute font-bold hover:bg-red-200 dark:hover:bg-rose-700">
                     <i class="fa-solid fa-trash-can"></i> Hapus Riwayat
                 </button>
             </div>
@@ -180,11 +240,37 @@
 
     <!-- Konten Utama: TAB ATUR PETUGAS -->
     <main id="tab-manage" class="w-full max-w-xl space-y-6 hidden">
-        <div class="card-cute bg-white p-6 sm:p-8">
-            <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-2 font-cute">
+        <!-- Kartu Atur Jenis Piket -->
+        <div class="card-cute bg-white dark:bg-slate-800 p-6 sm:p-8">
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+                <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 dark:text-slate-100 font-cute">
+                    Jenis Piket Harian 🧹
+                </h2>
+                <button onclick="resetDefaultPiketTypes()" class="btn-cute bg-pastelYellow dark:bg-amber-800 dark:text-amber-100 text-xs px-3 py-1 rounded-xl font-cute font-bold hover:bg-amber-200 dark:hover:bg-amber-700">
+                    <i class="fa-solid fa-rotate-left"></i> Reset Default
+                </button>
+            </div>
+            <p class="text-xs sm:text-sm text-gray-600 dark:text-slate-300 mb-4">
+                Atur daftar area/jenis piket (misal: Piket Depan, Tengah, Dapur, Sumur, Belakang).
+            </p>
+
+            <div id="piket-types-list" class="flex flex-wrap gap-2 mb-4">
+                <!-- Dirender via JS -->
+            </div>
+
+            <div class="flex gap-2">
+                <input id="new-piket-type-input" type="text" placeholder="Tambah jenis piket baru (misal: Piket Halaman)..." onkeydown="if(event.key==='Enter'){event.preventDefault();addPiketType();}" class="flex-1 px-3 py-2 rounded-xl border-2 border-gray-700 dark:border-slate-600 bg-white dark:bg-slate-900 text-gray-800 dark:text-slate-100 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                <button onclick="addPiketType()" class="btn-cute bg-pastelGreen dark:bg-emerald-700 text-gray-800 dark:text-white text-xs sm:text-sm px-4 py-2 rounded-xl font-cute font-bold hover:bg-emerald-300 dark:hover:bg-emerald-600 shrink-0">
+                    <i class="fa-solid fa-plus"></i> Tambah
+                </button>
+            </div>
+        </div>
+
+        <div class="card-cute bg-white dark:bg-slate-800 p-6 sm:p-8">
+            <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 dark:text-slate-100 mb-2 font-cute">
                 Jadwal Piket Mingguan 📋
             </h2>
-            <p class="text-xs sm:text-sm text-gray-600 mb-6">
+            <p class="text-xs sm:text-sm text-gray-600 dark:text-slate-300 mb-6">
                 Daftar anggota kelompok piket berdasarkan hari kerja.
             </p>
 
@@ -194,21 +280,86 @@
         </div>
     </main>
 
+    <!-- Konten Utama: TAB DATA SANTRI -->
+    <main id="tab-santri" class="w-full max-w-xl space-y-6 hidden">
+        <div class="card-cute bg-white dark:bg-slate-800 p-6 sm:p-8">
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 dark:text-slate-100 font-cute">
+                        Data Santri 🧕🧑‍🎓
+                    </h2>
+                    <p class="text-xs sm:text-sm text-gray-600 dark:text-slate-300">
+                        Kelola daftar santri (tambah, edit, atau hapus data).
+                    </p>
+                </div>
+                <span id="santri-count-badge" class="bg-pastelYellow dark:bg-amber-900/60 dark:text-amber-200 border-2 border-gray-700 dark:border-slate-600 px-3 py-1 rounded-full text-xs font-bold font-cute">
+                    Total: 0 Santri
+                </span>
+            </div>
+
+            <!-- Form Tambah / Edit Santri -->
+            <form onsubmit="saveSantri(event)" class="bg-pastelCream dark:bg-slate-900/80 border-2 border-gray-700 dark:border-slate-600 p-4 rounded-2xl shadow-[3px_3px_0px_#4a5568] dark:shadow-[3px_3px_0px_#020617] space-y-3 mb-6">
+                <div class="flex items-center justify-between">
+                    <h3 id="santri-form-title" class="font-cute font-bold text-base text-gray-800 dark:text-slate-100">
+                        ➕ Tambah Santri Baru
+                    </h3>
+                    <button type="button" id="santri-cancel-btn" onclick="cancelEditSantri()" class="hidden text-xs font-cute font-bold px-2.5 py-1 rounded-lg bg-pastelPink dark:bg-rose-800 dark:text-rose-100 border border-gray-700 dark:border-slate-600">
+                        Batal Edit
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <input id="santri-name" type="text" required placeholder="Nama Santri *" class="px-3 py-2 rounded-xl border-2 border-gray-700 dark:border-slate-600 bg-white dark:bg-slate-800 text-gray-800 dark:text-slate-100 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                    <input id="santri-kamar" type="text" placeholder="Kamar / Asrama" class="px-3 py-2 rounded-xl border-2 border-gray-700 dark:border-slate-600 bg-white dark:bg-slate-800 text-gray-800 dark:text-slate-100 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                    <input id="santri-kelas" type="text" placeholder="Kelas / Kelompok" class="px-3 py-2 rounded-xl border-2 border-gray-700 dark:border-slate-600 bg-white dark:bg-slate-800 text-gray-800 dark:text-slate-100 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                </div>
+                <button type="submit" id="santri-submit-btn" class="w-full py-2.5 bg-pastelGreen dark:bg-emerald-700 dark:text-white btn-cute font-cute text-sm sm:text-base font-bold rounded-xl flex items-center justify-center gap-2 hover:bg-emerald-300 dark:hover:bg-emerald-600">
+                    <i class="fa-solid fa-plus"></i> Simpan Data Santri
+                </button>
+            </form>
+
+            <!-- Pencarian Santri -->
+            <div class="relative mb-4">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                <input id="santri-search" type="text" oninput="renderSantriView()" placeholder="Cari nama, kamar, atau kelas santri..." class="w-full pl-9 pr-4 py-2 rounded-xl border-2 border-gray-700 dark:border-slate-600 bg-white dark:bg-slate-900 text-gray-800 dark:text-slate-100 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-400">
+            </div>
+
+            <!-- Daftar Santri -->
+            <div id="santri-list" class="space-y-3 max-h-[400px] overflow-y-auto pr-1">
+                <!-- Dirender dinamis via JS -->
+            </div>
+        </div>
+    </main>
+
     <!-- Footer Imut -->
-    <footer class="mt-10 text-center text-xs font-semibold text-gray-700 pb-4">
+    <footer class="mt-10 text-center text-xs font-semibold text-gray-700 dark:text-slate-400 pb-4">
         Dibuat dengan ❤️ untuk kebersihan bersama • Piket Ceria 2026
     </footer>
 
     <!-- Script Logika & Data -->
     <script>
-        // Data Jadwal Piket Mingguan Default
-        let weeklySchedule = [
+        // Data Jadwal Piket Mingguan Default & Persistensi localStorage
+        const defaultWeeklySchedule = [
             { day: "Senin", crew: ["Budi Santoso", "Siti Aminah", "Joko Widodo"] },
             { day: "Selasa", crew: ["Dewi Lestari", "Rian Pratama", "Mega Putri"] },
             { day: "Rabu", crew: ["Ahmad Fauzi", "Siti Rahma", "Doni Setiawan"] },
             { day: "Kamis", crew: ["Putri Melati", "Bayuangga", "Indah Permata"] },
             { day: "Jumat", crew: ["Eko Prasetyo", "Maya Anggraini", "Fajar Nugraha"] }
         ];
+
+        function loadWeeklySchedule() {
+            try {
+                const saved = localStorage.getItem('piket-weekly-schedule');
+                if (saved) return JSON.parse(saved);
+            } catch (e) {}
+            return defaultWeeklySchedule.map(item => ({ day: item.day, crew: [...item.crew] }));
+        }
+
+        function persistWeeklySchedule() {
+            localStorage.setItem('piket-weekly-schedule', JSON.stringify(weeklySchedule));
+        }
+
+        let weeklySchedule = loadWeeklySchedule();
+        let editingCrewTarget = null; // { dayIndex, crewIndex }
 
         // Data Riwayat (History) Piket Sebelumnya
         let historyData = [
@@ -253,57 +404,370 @@
 
         let activeDayIndex = getTodayIndex();
 
+        // Data Santri Default & Persistensi localStorage
+        const defaultSantri = [
+            { id: 1, name: "Budi Santoso", kamar: "Kamar A1", kelas: "Kelas 10" },
+            { id: 2, name: "Siti Aminah", kamar: "Kamar B1", kelas: "Kelas 10" },
+            { id: 3, name: "Dewi Lestari", kamar: "Kamar B2", kelas: "Kelas 11" },
+            { id: 4, name: "Ahmad Fauzi", kamar: "Kamar A2", kelas: "Kelas 11" },
+            { id: 5, name: "Putri Melati", kamar: "Kamar B3", kelas: "Kelas 12" }
+        ];
+
+        function loadSantriData() {
+            try {
+                const saved = localStorage.getItem('piket-santri-data');
+                if (saved) return JSON.parse(saved);
+            } catch (e) {}
+            return [...defaultSantri];
+        }
+
+        let santriData = loadSantriData();
+        let editingSantriId = null;
+
+        // Data Jenis Piket Harian Default & Persistensi localStorage
+        const defaultPiketTypes = [
+            "Piket Depan",
+            "Piket Tengah",
+            "Piket Dapur",
+            "Piket Sumur",
+            "Piket Belakang"
+        ];
+
+        function loadPiketTypes() {
+            try {
+                const saved = localStorage.getItem('piket-types');
+                if (saved) return JSON.parse(saved);
+            } catch (e) {}
+            return [...defaultPiketTypes];
+        }
+
+        function persistPiketTypes() {
+            localStorage.setItem('piket-types', JSON.stringify(piketTypes));
+        }
+
+        function loadTodayAssignments() {
+            try {
+                const saved = localStorage.getItem('piket-today-assignments');
+                if (saved) return JSON.parse(saved);
+            } catch (e) {}
+            return {};
+        }
+
+        function persistTodayAssignments() {
+            localStorage.setItem('piket-today-assignments', JSON.stringify(todayAssignments));
+        }
+
+        function loadRotationOffsets() {
+            try {
+                const saved = localStorage.getItem('piket-rotation-offsets');
+                if (saved) return JSON.parse(saved);
+            } catch (e) {}
+            return {};
+        }
+
+        function persistRotationOffsets() {
+            localStorage.setItem('piket-rotation-offsets', JSON.stringify(rotationOffsets));
+        }
+
+        let piketTypes = loadPiketTypes();
+        let todayAssignments = loadTodayAssignments();
+        let rotationOffsets = loadRotationOffsets();
+        let editingPiketTypeIndex = null;
+
+        // Kumpulan Hadits Kebersihan & Kata Penyemangat Piket
+        const motivationQuotes = [
+            {
+                arabic: "الطُّهُورُ شَطْرُ الْإِيمَانِ",
+                hadith: "“Kesucian (kebersihan) adalah sebagian dari iman.”",
+                source: "HR. Muslim",
+                pepTalk: "Niatkan pegang sapu hari ini sebagai ibadah! Pondok bersih, hati tenang, pahala pun mengalir. 🧹✨"
+            },
+            {
+                arabic: "إِنَّ اللَّهَ طَيِّبٌ يُحِبُّ الطَّيِّبَ نَظِيفٌ يُحِبُّ النَّظَافَةَ",
+                hadith: "“Sesungguhnya Allah itu Maha Baik dan mencintai kebaikan, Maha Bersih dan mencintai kebersihan.”",
+                source: "HR. Tirmidzi",
+                pepTalk: "Semangat piket! Merapikan kamar, dapur, dan halaman bukan beban, tapi cara mengundang berkah. 🌸💪"
+            },
+            {
+                arabic: "إِمَاطَةُ الْأَذَى عَنِ الطَّرِيقِ صَدَقَةٌ",
+                hadith: "“Menyingkirkan gangguan (sampah/duri) dari jalan adalah sedekah.”",
+                source: "HR. Bukhari & Muslim",
+                pepTalk: "Satu sampah yang kamu pungut hari ini bisa jadi sedekah paling mudah dan penuh senyum! 😊🌿"
+            },
+            {
+                arabic: "خَيْرُ النَّاسِ أَنْفَعُهُمْ لِلنَّاسِ",
+                hadith: "“Sebaik-baik manusia adalah yang paling bermanfaat bagi orang lain.”",
+                source: "HR. Ahmad & Thabrani",
+                pepTalk: "Kerja bareng tim piket hari ini bikin semua santri nyaman belajar dan beribadah. Yuk kompak! 🤝✨"
+            },
+            {
+                arabic: "أَحَبُّ الْأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ",
+                hadith: "“Amalan yang paling dicintai Allah adalah amalan yang rutin (istiqomah) walaupun sedikit.”",
+                source: "HR. Bukhari & Muslim",
+                pepTalk: "Walau piket cuma sebentar tiap hari, kalau istiqomah hasilnya luar biasa rapi dan adem! 🌟🧹"
+            }
+        ];
+
+        let currentQuoteIndex = new Date().getDate() % motivationQuotes.length;
+
+        function renderMotivationCard() {
+            const box = document.getElementById('motivation-card-body');
+            if (!box) return;
+            const item = motivationQuotes[currentQuoteIndex];
+            box.innerHTML = `
+                <div class="bg-white/90 dark:bg-slate-800/90 border-2 border-gray-700 dark:border-slate-600 p-4 rounded-2xl shadow-[2px_2px_0px_#4a5568] dark:shadow-[2px_2px_0px_#020617] space-y-2">
+                    <p class="text-right text-lg sm:text-xl font-bold text-emerald-700 dark:text-emerald-300 leading-relaxed" dir="rtl">
+                        ${item.arabic}
+                    </p>
+                    <p class="text-xs sm:text-sm font-bold text-gray-800 dark:text-slate-100 italic">
+                        ${item.hadith}
+                    </p>
+                    <span class="inline-block bg-pastelYellow dark:bg-amber-900/60 dark:text-amber-200 border border-gray-700 dark:border-slate-600 px-2.5 py-0.5 rounded-full text-[11px] font-cute font-bold">
+                        📖 ${item.source}
+                    </span>
+                </div>
+                <div class="bg-pastelCream dark:bg-slate-900/80 border-2 border-dashed border-gray-700 dark:border-slate-500 p-3 rounded-xl text-xs sm:text-sm font-semibold text-gray-700 dark:text-slate-200">
+                    💬 <strong>Penyemangat Hari Ini:</strong> ${item.pepTalk}
+                </div>
+            `;
+        }
+
+        function nextMotivationQuote() {
+            currentQuoteIndex = (currentQuoteIndex + 1) % motivationQuotes.length;
+            renderMotivationCard();
+        }
+
         // Inisialisasi Tampilan Saat Dimuat
         window.onload = function() {
+            syncThemeUI();
             renderTodayView();
             renderHistoryView();
             renderManageView();
+            renderPiketTypesView();
+            renderSantriView();
+            renderMotivationCard();
             
             // Set tanggal hari ini pada badge
             const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
             document.getElementById('current-date-badge').innerHTML = `📅 ${new Date().toLocaleDateString('id-ID', options)}`;
         };
 
+        // Fungsi Toggle Mode Gelap / Terang
+        function syncThemeUI() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const icon = document.getElementById('theme-icon');
+            const label = document.getElementById('theme-label');
+            if (isDark) {
+                icon.className = 'fa-solid fa-sun';
+                label.textContent = 'Mode Terang';
+            } else {
+                icon.className = 'fa-solid fa-moon';
+                label.textContent = 'Mode Gelap';
+            }
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const isDark = html.classList.toggle('dark');
+            localStorage.setItem('piket-theme', isDark ? 'dark' : 'light');
+            syncThemeUI();
+        }
+
         // Fungsi Ganti Tab
         function switchTab(tabName) {
-            const tabs = ['today', 'history', 'manage'];
+            const tabs = ['today', 'history', 'manage', 'santri'];
             tabs.forEach(t => {
                 const el = document.getElementById(`tab-${t}`);
                 const btn = document.getElementById(`btn-${t}`);
                 if (t === tabName) {
                     el.classList.remove('hidden');
-                    btn.className = "btn-cute px-5 py-2.5 rounded-xl font-cute bg-pastelGreen text-gray-800 text-sm sm:text-base font-bold flex items-center gap-2";
+                    btn.className = "btn-cute px-5 py-2.5 rounded-xl font-cute bg-pastelGreen dark:bg-emerald-700 text-gray-800 dark:text-white text-sm sm:text-base font-bold flex items-center gap-2";
                 } else {
                     el.classList.add('hidden');
-                    btn.className = "btn-cute px-5 py-2.5 rounded-xl font-cute bg-white text-gray-800 text-sm sm:text-base font-bold flex items-center gap-2";
+                    btn.className = "btn-cute px-5 py-2.5 rounded-xl font-cute bg-white dark:bg-slate-800 text-gray-800 dark:text-slate-200 text-sm sm:text-base font-bold flex items-center gap-2";
                 }
             });
+        }
+
+        let openAreaEditorIndex = null;
+
+        function changeActiveDay(newIdx) {
+            activeDayIndex = parseInt(newIdx, 10);
+            openAreaEditorIndex = null;
+            renderTodayView();
+            renderManageView();
+            showToast("Jadwal Diterapkan 📅", `Menampilkan & menerapkan jadwal hari ${weeklySchedule[activeDayIndex].day}.`);
+        }
+
+        // Hitung pembagian piket otomatis (1 jenis piket berisi 2 orang)
+        function computeRotatedAreas(dayIdx, crewIdx, offsetDelta = 0) {
+            if (piketTypes.length === 0) return ["Piket Umum"];
+            const crew = weeklySchedule[dayIdx]?.crew || [];
+            if (crew.length === 0) return [];
+
+            const baseOffset = rotationOffsets[dayIdx] || 0;
+            const offset = baseOffset + offsetDelta;
+            const pairIdx = Math.floor(crewIdx / 2);
+            const area = piketTypes[(pairIdx + offset) % piketTypes.length];
+            return [area];
+        }
+
+        function getNextPiketTypes(dayIdx, crewIdx) {
+            return computeRotatedAreas(dayIdx, crewIdx, 1);
+        }
+
+        function rotateTodayPiketNext(silent = false) {
+            const todaySchedule = weeklySchedule[activeDayIndex];
+            if (!todaySchedule || todaySchedule.crew.length === 0) {
+                if (!silent) showToast("Petugas Kosong ⚠️", "Tambahkan petugas piket untuk hari ini terlebih dahulu.");
+                return;
+            }
+            rotationOffsets[activeDayIndex] = ((rotationOffsets[activeDayIndex] || 0) + 1) % Math.max(1, piketTypes.length);
+            todaySchedule.crew.forEach(name => {
+                delete todayAssignments[`${activeDayIndex}:${name}`];
+            });
+            persistRotationOffsets();
+            persistTodayAssignments();
+            renderTodayView();
+            if (!silent) {
+                showToast("Rotasi Piket Selanjutnya ⏭️", `Jadwal hari ${todaySchedule.day} otomatis bergeser ke giliran berikutnya.`);
+            }
+        }
+
+        // Ambil area piket untuk 1 orang (1 jenis piket = 1 orang)
+        function getAssignedPiketTypes(dayIdx, crewIdx, crewName) {
+            const key = `${dayIdx}:${crewName}`;
+            const saved = todayAssignments[key];
+            if (Array.isArray(saved) && saved.length > 0 && piketTypes.includes(saved[0])) {
+                return [saved[0]];
+            }
+            if (typeof saved === 'string' && piketTypes.includes(saved)) {
+                return [saved];
+            }
+            return computeRotatedAreas(dayIdx, crewIdx, 0);
+        }
+
+        function toggleCrewAreaEditor(crewIdx) {
+            openAreaEditorIndex = (openAreaEditorIndex === crewIdx) ? null : crewIdx;
+            renderTodayView();
+        }
+
+        function toggleCrewPiketArea(dayIdx, crewIdx, areaName) {
+            const crew = weeklySchedule[dayIdx].crew;
+            const crewName = crew[crewIdx];
+            const key = `${dayIdx}:${crewName}`;
+            const previousArea = getAssignedPiketTypes(dayIdx, crewIdx, crewName)[0];
+
+            // Hitung petugas lain yang sudah menempati areaName (maksimal 2 orang per jenis piket)
+            const othersInArea = crew.filter((otherName, otherIdx) =>
+                otherIdx !== crewIdx && getAssignedPiketTypes(dayIdx, otherIdx, otherName)[0] === areaName
+            );
+
+            if (othersInArea.length >= 2 && previousArea) {
+                todayAssignments[`${dayIdx}:${othersInArea[0]}`] = [previousArea];
+            }
+
+            todayAssignments[key] = [areaName];
+            persistTodayAssignments();
+            renderTodayView();
+        }
+
+        function randomizeTodayPiket() {
+            if (piketTypes.length === 0) {
+                showToast("Jenis Piket Kosong ⚠️", "Tambahkan minimal 1 jenis piket di tab Atur Petugas terlebih dahulu.");
+                return;
+            }
+            const todaySchedule = weeklySchedule[activeDayIndex];
+            if (!todaySchedule || todaySchedule.crew.length === 0) {
+                showToast("Petugas Kosong ⚠️", "Tambahkan petugas piket untuk hari ini terlebih dahulu.");
+                return;
+            }
+
+            // Fisher-Yates shuffle pada salinan piketTypes, lalu 1 jenis piket untuk 2 orang
+            const pool = [...piketTypes];
+            for (let i = pool.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+
+            todaySchedule.crew.forEach((name, idx) => {
+                const pairIdx = Math.floor(idx / 2);
+                todayAssignments[`${activeDayIndex}:${name}`] = [pool[pairIdx % pool.length]];
+            });
+
+            persistTodayAssignments();
+            renderTodayView();
+            showToast("Tugas Piket Diacak! 🎲", "1 jenis piket berisi 2 orang berhasil dibagi secara acak.");
         }
 
         // Render Tampilan Hari Ini
         function renderTodayView() {
             const container = document.getElementById('today-crew-list');
             const todaySchedule = weeklySchedule[activeDayIndex];
-            
-            let html = `<div class="bg-pastelYellow/50 p-3 rounded-xl border-2 border-dashed border-gray-600 mb-3 text-center font-cute font-bold text-gray-700">
-                Jadwal Hari Ini: <span class="text-emerald-700">${todaySchedule.day}</span>
+
+            const dayOptions = weeklySchedule
+                .map((d, i) => `<option value="${i}" ${i === activeDayIndex ? 'selected' : ''}>${escapeHtml(d.day)}</option>`)
+                .join('');
+
+            let html = `<div class="bg-pastelYellow/50 dark:bg-amber-900/30 p-3 rounded-xl border-2 border-dashed border-gray-600 dark:border-slate-500 mb-3 flex flex-wrap items-center justify-center gap-2 font-cute font-bold text-gray-700 dark:text-slate-200">
+                <span>Terapkan Jadwal Hari:</span>
+                <select id="active-day-select" onchange="changeActiveDay(this.value)" class="px-3 py-1 rounded-xl border-2 border-gray-700 dark:border-slate-600 bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-bold focus:outline-none cursor-pointer">
+                    ${dayOptions}
+                </select>
             </div>`;
 
+            if (todaySchedule.crew.length === 0) {
+                html += `<p class="text-center text-gray-500 dark:text-slate-400 py-4 text-sm font-medium">Belum ada petugas piket untuk hari ${escapeHtml(todaySchedule.day)}.</p>`;
+                container.innerHTML = html;
+                return;
+            }
+
             todaySchedule.crew.forEach((name, idx) => {
-                html += `
-                    <div class="flex items-center justify-between bg-pastelCream border-2 border-gray-700 p-3.5 rounded-2xl shadow-[2px_2px_0px_#4a5568]">
-                        <div class="flex items-center space-x-3">
-                            <div class="w-10 h-10 rounded-full bg-pastelPink border-2 border-gray-700 flex items-center justify-center font-cute font-bold text-base">
-                                ${idx + 1}
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-gray-800 text-base">${name}</h4>
-                                <span class="text-xs text-gray-500 font-medium"><i class="fa-solid fa-broom text-emerald-500"></i> Petugas Piket Utama</span>
-                            </div>
+                const assignedList = getAssignedPiketTypes(activeDayIndex, idx, name);
+                const nextList = getNextPiketTypes(activeDayIndex, idx);
+                const badgesHtml = assignedList.length > 0
+                    ? assignedList.map(t => `<span class="inline-flex items-center gap-1 bg-emerald-100 dark:bg-emerald-900/70 border border-gray-700 dark:border-slate-600 px-2 py-0.5 rounded-lg text-[11px] font-bold font-cute text-emerald-800 dark:text-emerald-200">🧹 ${escapeHtml(t)}</span>`).join(' ')
+                    : `<span class="text-xs italic text-rose-500 dark:text-rose-300">Belum ada area dipilih</span>`;
+                const nextText = nextList.length > 0 ? nextList.map(escapeHtml).join(' + ') : '-';
+
+                const isEditorOpen = openAreaEditorIndex === idx;
+                const areaPickerHtml = isEditorOpen ? `
+                    <div class="mt-3 pt-3 border-t-2 border-dashed border-gray-300 dark:border-slate-700">
+                        <p class="text-[11px] font-bold text-gray-600 dark:text-slate-300 mb-2">Pilih lokasi piket untuk ${escapeHtml(name)} hari ini:</p>
+                        <div class="flex flex-wrap gap-1.5">
+                            ${(piketTypes.length ? piketTypes : ["Piket Umum"]).map((area, aIdx) => {
+                                const selected = assignedList.includes(area);
+                                const safeArea = escapeHtml(area).replace(/'/g, "\\'");
+                                return `
+                                    <button type="button" onclick="toggleCrewPiketArea(${activeDayIndex}, ${idx}, '${safeArea}')" class="px-2.5 py-1 rounded-xl border-2 border-gray-700 dark:border-slate-600 text-xs font-cute font-bold transition-transform active:scale-95 ${selected ? 'bg-pastelGreen dark:bg-emerald-700 text-gray-800 dark:text-white' : 'bg-white dark:bg-slate-800 text-gray-600 dark:text-slate-300'}">
+                                        ${selected ? '✅' : '➕'} ${escapeHtml(area)}
+                                    </button>
+                                `;
+                            }).join('')}
                         </div>
-                        <span class="bg-emerald-100 border-2 border-gray-700 px-3 py-1 rounded-xl text-xs font-bold font-cute text-emerald-800">
-                            Aktif 🌟
-                        </span>
+                    </div>
+                ` : '';
+
+                html += `
+                    <div class="bg-pastelCream dark:bg-slate-900/80 border-2 border-gray-700 dark:border-slate-600 p-3.5 rounded-2xl shadow-[2px_2px_0px_#4a5568] dark:shadow-[2px_2px_0px_#020617]">
+                        <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 shrink-0 rounded-full bg-pastelPink dark:bg-rose-900/70 dark:text-rose-100 border-2 border-gray-700 dark:border-slate-600 flex items-center justify-center font-cute font-bold text-base">
+                                    ${idx + 1}
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 dark:text-slate-100 text-base">${escapeHtml(name)}</h4>
+                                    <div class="flex flex-wrap gap-1 mt-1">${badgesHtml}</div>
+                                    <p class="text-[11px] text-gray-500 dark:text-slate-400 font-semibold mt-1">
+                                        <i class="fa-solid fa-forward-step text-sky-600 dark:text-sky-400"></i> Piket selanjutnya: <span class="text-sky-700 dark:text-sky-300">${nextText}</span>
+                                    </p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="toggleCrewAreaEditor(${idx})" class="btn-cute ${isEditorOpen ? 'bg-pastelPink dark:bg-rose-800 dark:text-rose-100' : 'bg-pastelBlue dark:bg-sky-900/70 dark:text-sky-100'} px-3 py-1.5 rounded-xl text-xs font-bold font-cute text-gray-800 shrink-0">
+                                <i class="fa-solid ${isEditorOpen ? 'fa-check' : 'fa-location-dot'}"></i> ${isEditorOpen ? 'Selesai Atur' : 'Atur Lokasi'}
+                            </button>
+                        </div>
+                        ${areaPickerHtml}
                     </div>
                 `;
             });
@@ -314,27 +778,29 @@
         function renderHistoryView() {
             const container = document.getElementById('history-list');
             if (historyData.length === 0) {
-                container.innerHTML = `<p class="text-center text-gray-500 py-6 font-medium">Belum ada riwayat tercatat.</p>`;
+                container.innerHTML = `<p class="text-center text-gray-500 dark:text-slate-400 py-6 font-medium">Belum ada riwayat tercatat.</p>`;
                 return;
             }
 
             let html = '';
             historyData.forEach((item) => {
-                let badgeColor = item.status.includes('Selesai') ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800';
+                let badgeColor = item.status.includes('Selesai')
+                    ? 'bg-emerald-100 dark:bg-emerald-900/70 text-emerald-800 dark:text-emerald-200'
+                    : 'bg-amber-100 dark:bg-amber-900/70 text-amber-800 dark:text-amber-200';
                 let crewNames = item.crew.join(', ');
                 
                 html += `
-                    <div class="border-2 border-gray-700 bg-pastelCream p-4 rounded-2xl shadow-[3px_3px_0px_#4a5568] space-y-2">
+                    <div class="border-2 border-gray-700 dark:border-slate-600 bg-pastelCream dark:bg-slate-900/80 p-4 rounded-2xl shadow-[3px_3px_0px_#4a5568] dark:shadow-[3px_3px_0px_#020617] space-y-2">
                         <div class="flex justify-between items-center">
-                            <span class="font-cute font-bold text-sm text-gray-800"><i class="fa-regular fa-calendar-days text-emerald-600"></i> ${item.date}</span>
-                            <span class="border-2 border-gray-700 px-2.5 py-0.5 rounded-full text-xs font-bold font-cute ${badgeColor}">
+                            <span class="font-cute font-bold text-sm text-gray-800 dark:text-slate-100"><i class="fa-regular fa-calendar-days text-emerald-600 dark:text-emerald-400"></i> ${item.date}</span>
+                            <span class="border-2 border-gray-700 dark:border-slate-600 px-2.5 py-0.5 rounded-full text-xs font-bold font-cute ${badgeColor}">
                                 ${item.status}
                             </span>
                         </div>
-                        <div class="text-xs font-semibold text-gray-600">
-                            <i class="fa-solid fa-users text-purple-600"></i> Petugas: <span class="text-gray-800">${crewNames}</span>
+                        <div class="text-xs font-semibold text-gray-600 dark:text-slate-300">
+                            <i class="fa-solid fa-users text-purple-600 dark:text-purple-400"></i> Petugas: <span class="text-gray-800 dark:text-slate-100">${crewNames}</span>
                         </div>
-                        <div class="text-xs bg-white border border-gray-400 p-2 rounded-xl text-gray-600 italic">
+                        <div class="text-xs bg-white dark:bg-slate-800 border border-gray-400 dark:border-slate-600 p-2 rounded-xl text-gray-600 dark:text-slate-300 italic">
                             💬 Catatan: "${item.note}"
                         </div>
                     </div>
@@ -343,28 +809,239 @@
             container.innerHTML = html;
         }
 
-        // Render Pengaturan Jadwal
+        // Render Pengaturan Jadwal (Bisa Tambah, Ganti/Edit, & Hapus Petugas)
         function renderManageView() {
             const container = document.getElementById('schedule-manage-list');
             let html = '';
 
+            const santriOptions = santriData
+                .map(s => `<option value="${escapeHtml(s.name)}">${escapeHtml(s.name)}</option>`)
+                .join('');
+
             weeklySchedule.forEach((item, index) => {
-                let isTodayTag = index === activeDayIndex ? `<span class="bg-pastelPink text-xs border border-gray-700 px-2 py-0.5 rounded-full font-cute font-bold">Hari Ini</span>` : '';
+                let isTodayTag = index === activeDayIndex ? `<span class="bg-pastelPink dark:bg-rose-900/70 dark:text-rose-200 text-xs border border-gray-700 dark:border-slate-600 px-2 py-0.5 rounded-full font-cute font-bold">Hari Ini</span>` : '';
+
+                let crewHtml = '';
+                if (item.crew.length === 0) {
+                    crewHtml = `<span class="text-xs italic text-gray-400 dark:text-slate-500">Belum ada petugas piket untuk hari ini.</span>`;
+                } else {
+                    crewHtml = item.crew.map((name, crewIdx) => {
+                        const isEditing = editingCrewTarget && editingCrewTarget.dayIndex === index && editingCrewTarget.crewIndex === crewIdx;
+                        if (isEditing) {
+                            return `
+                                <div class="flex items-center gap-1.5 bg-pastelYellow/60 dark:bg-amber-900/40 border-2 border-gray-700 dark:border-slate-500 px-2.5 py-1 rounded-xl">
+                                    <input id="edit-crew-input-${index}-${crewIdx}" type="text" value="${escapeHtml(name)}" onkeydown="if(event.key==='Enter'){event.preventDefault();saveEditCrewMember(${index},${crewIdx});}" class="w-32 px-2 py-0.5 rounded-lg border border-gray-600 dark:border-slate-500 bg-white dark:bg-slate-800 text-gray-800 dark:text-slate-100 text-xs font-bold focus:outline-none">
+                                    <button onclick="saveEditCrewMember(${index}, ${crewIdx})" title="Simpan" class="text-xs px-2 py-0.5 rounded-lg bg-pastelGreen dark:bg-emerald-700 text-gray-800 dark:text-white border border-gray-700 dark:border-slate-600 font-bold">
+                                        <i class="fa-solid fa-check"></i>
+                                    </button>
+                                    <button onclick="cancelEditCrewMember()" title="Batal" class="text-xs px-2 py-0.5 rounded-lg bg-white dark:bg-slate-700 text-gray-700 dark:text-slate-200 border border-gray-700 dark:border-slate-600 font-bold">
+                                        <i class="fa-solid fa-xmark"></i>
+                                    </button>
+                                </div>
+                            `;
+                        }
+                        return `
+                            <div class="inline-flex items-center gap-1.5 bg-pastelBlue/70 dark:bg-sky-900/60 border-2 border-gray-700 dark:border-slate-600 px-3 py-1 rounded-xl text-xs font-bold text-gray-800 dark:text-slate-100">
+                                <span>${escapeHtml(name)}</span>
+                                <button onclick="startEditCrewMember(${index}, ${crewIdx})" title="Ganti petugas" class="text-amber-700 dark:text-amber-300 hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                </button>
+                                <button onclick="removeCrewMember(${index}, ${crewIdx})" title="Hapus petugas" class="text-rose-600 dark:text-rose-300 hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-circle-xmark"></i>
+                                </button>
+                            </div>
+                        `;
+                    }).join('');
+                }
+
                 html += `
-                    <div class="border-2 border-gray-700 bg-pastelCream p-4 rounded-2xl shadow-[2px_2px_0px_#4a5568]">
-                        <div class="flex justify-between items-center mb-2">
-                            <h3 class="font-cute font-bold text-base text-gray-800 flex items-center gap-2">
-                                <i class="fa-solid fa-calendar-day text-emerald-600"></i> ${item.day}
+                    <div class="border-2 border-gray-700 dark:border-slate-600 bg-pastelCream dark:bg-slate-900/80 p-4 rounded-2xl shadow-[2px_2px_0px_#4a5568] dark:shadow-[2px_2px_0px_#020617] space-y-3">
+                        <div class="flex justify-between items-center">
+                            <h3 class="font-cute font-bold text-base text-gray-800 dark:text-slate-100 flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-day text-emerald-600 dark:text-emerald-400"></i> ${item.day}
                             </h3>
                             ${isTodayTag}
                         </div>
-                        <div class="text-xs font-semibold text-gray-600 bg-white border border-gray-300 p-2.5 rounded-xl">
-                            ${item.crew.join(' • ')}
+                        <div class="flex flex-wrap gap-2 bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-600 p-2.5 rounded-xl">
+                            ${crewHtml}
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <select id="santri-pick-${index}" onchange="pickSantriForDay(${index})" class="sm:w-44 px-2.5 py-1.5 rounded-xl border-2 border-gray-700 dark:border-slate-600 bg-white dark:bg-slate-800 text-gray-700 dark:text-slate-200 text-xs font-semibold focus:outline-none">
+                                <option value="">Pilih dari Santri...</option>
+                                ${santriOptions}
+                            </select>
+                            <div class="flex flex-1 gap-2">
+                                <input id="add-crew-input-${index}" type="text" placeholder="Ketik nama petugas baru..." onkeydown="if(event.key==='Enter'){event.preventDefault();addCrewMember(${index});}" class="flex-1 px-3 py-1.5 rounded-xl border-2 border-gray-700 dark:border-slate-600 bg-white dark:bg-slate-800 text-gray-800 dark:text-slate-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                                <button onclick="addCrewMember(${index})" class="btn-cute bg-pastelGreen dark:bg-emerald-700 text-gray-800 dark:text-white text-xs px-3 py-1.5 rounded-xl font-cute font-bold hover:bg-emerald-300 dark:hover:bg-emerald-600 shrink-0">
+                                    <i class="fa-solid fa-plus"></i> Tambah
+                                </button>
+                            </div>
                         </div>
                     </div>
                 `;
             });
             container.innerHTML = html;
+        }
+
+        function pickSantriForDay(dayIndex) {
+            const select = document.getElementById(`santri-pick-${dayIndex}`);
+            const input = document.getElementById(`add-crew-input-${dayIndex}`);
+            if (select.value) {
+                input.value = select.value;
+                select.value = '';
+                input.focus();
+            }
+        }
+
+        function addCrewMember(dayIndex) {
+            const input = document.getElementById(`add-crew-input-${dayIndex}`);
+            const name = input.value.trim();
+            if (!name) return;
+
+            weeklySchedule[dayIndex].crew.push(name);
+            persistWeeklySchedule();
+            renderManageView();
+            renderTodayView();
+            showToast("Petugas Ditambahkan ✨", `"${name}" ditambahkan ke jadwal hari ${weeklySchedule[dayIndex].day}.`);
+        }
+
+        function startEditCrewMember(dayIndex, crewIndex) {
+            editingCrewTarget = { dayIndex, crewIndex };
+            renderManageView();
+            const input = document.getElementById(`edit-crew-input-${dayIndex}-${crewIndex}`);
+            if (input) {
+                input.focus();
+                input.select();
+            }
+        }
+
+        function saveEditCrewMember(dayIndex, crewIndex) {
+            const input = document.getElementById(`edit-crew-input-${dayIndex}-${crewIndex}`);
+            const newName = input ? input.value.trim() : '';
+            if (!newName) return;
+
+            weeklySchedule[dayIndex].crew[crewIndex] = newName;
+            editingCrewTarget = null;
+            persistWeeklySchedule();
+            renderManageView();
+            renderTodayView();
+            showToast("Petugas Diganti ✏️", `Petugas hari ${weeklySchedule[dayIndex].day} diperbarui menjadi "${newName}".`);
+        }
+
+        function cancelEditCrewMember() {
+            editingCrewTarget = null;
+            renderManageView();
+        }
+
+        function removeCrewMember(dayIndex, crewIndex) {
+            const removed = weeklySchedule[dayIndex].crew.splice(crewIndex, 1)[0];
+            if (editingCrewTarget && editingCrewTarget.dayIndex === dayIndex) {
+                editingCrewTarget = null;
+            }
+            persistWeeklySchedule();
+            renderManageView();
+            renderTodayView();
+            showToast("Petugas Dihapus 🗑️", `"${removed}" dihapus dari jadwal hari ${weeklySchedule[dayIndex].day}.`);
+        }
+
+        // --- Pengaturan Jenis Piket Harian ---
+        function renderPiketTypesView() {
+            const container = document.getElementById('piket-types-list');
+            if (!container) return;
+
+            if (piketTypes.length === 0) {
+                container.innerHTML = `<span class="text-xs italic text-gray-400 dark:text-slate-500">Belum ada jenis piket. Tambahkan di bawah.</span>`;
+                return;
+            }
+
+            container.innerHTML = piketTypes.map((type, idx) => {
+                if (editingPiketTypeIndex === idx) {
+                    return `
+                        <div class="flex items-center gap-1.5 bg-pastelYellow/60 dark:bg-amber-900/40 border-2 border-gray-700 dark:border-slate-500 px-2.5 py-1 rounded-xl">
+                            <input id="edit-piket-type-input-${idx}" type="text" value="${escapeHtml(type)}" onkeydown="if(event.key==='Enter'){event.preventDefault();saveEditPiketType(${idx});}" class="w-32 px-2 py-0.5 rounded-lg border border-gray-600 dark:border-slate-500 bg-white dark:bg-slate-800 text-gray-800 dark:text-slate-100 text-xs font-bold focus:outline-none">
+                            <button onclick="saveEditPiketType(${idx})" title="Simpan" class="text-xs px-2 py-0.5 rounded-lg bg-pastelGreen dark:bg-emerald-700 text-gray-800 dark:text-white border border-gray-700 dark:border-slate-600 font-bold">
+                                <i class="fa-solid fa-check"></i>
+                            </button>
+                            <button onclick="cancelEditPiketType()" title="Batal" class="text-xs px-2 py-0.5 rounded-lg bg-white dark:bg-slate-700 text-gray-700 dark:text-slate-200 border border-gray-700 dark:border-slate-600 font-bold">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                    `;
+                }
+                return `
+                    <div class="inline-flex items-center gap-1.5 bg-pastelYellow/70 dark:bg-amber-900/50 border-2 border-gray-700 dark:border-slate-600 px-3 py-1 rounded-xl text-xs font-bold text-gray-800 dark:text-amber-100">
+                        <span>🧹 ${escapeHtml(type)}</span>
+                        <button onclick="startEditPiketType(${idx})" title="Edit jenis piket" class="text-amber-700 dark:text-amber-300 hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </button>
+                        <button onclick="removePiketType(${idx})" title="Hapus jenis piket" class="text-rose-600 dark:text-rose-300 hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function addPiketType() {
+            const input = document.getElementById('new-piket-type-input');
+            const val = input.value.trim();
+            if (!val) return;
+            if (piketTypes.some(t => t.toLowerCase() === val.toLowerCase())) {
+                showToast("Sudah Ada ⚠️", `Jenis piket "${val}" sudah terdaftar.`);
+                return;
+            }
+            piketTypes.push(val);
+            input.value = '';
+            persistPiketTypes();
+            renderPiketTypesView();
+            renderTodayView();
+            showToast("Jenis Piket Ditambahkan ✨", `"${val}" berhasil ditambahkan.`);
+        }
+
+        function startEditPiketType(idx) {
+            editingPiketTypeIndex = idx;
+            renderPiketTypesView();
+            const input = document.getElementById(`edit-piket-type-input-${idx}`);
+            if (input) {
+                input.focus();
+                input.select();
+            }
+        }
+
+        function saveEditPiketType(idx) {
+            const input = document.getElementById(`edit-piket-type-input-${idx}`);
+            const newVal = input ? input.value.trim() : '';
+            if (!newVal) return;
+
+            piketTypes[idx] = newVal;
+            editingPiketTypeIndex = null;
+            persistPiketTypes();
+            renderPiketTypesView();
+            renderTodayView();
+            showToast("Jenis Piket Diperbarui ✏️", `Diubah menjadi "${newVal}".`);
+        }
+
+        function cancelEditPiketType() {
+            editingPiketTypeIndex = null;
+            renderPiketTypesView();
+        }
+
+        function removePiketType(idx) {
+            const removed = piketTypes.splice(idx, 1)[0];
+            editingPiketTypeIndex = null;
+            persistPiketTypes();
+            renderPiketTypesView();
+            renderTodayView();
+            showToast("Jenis Piket Dihapus 🗑️", `"${removed}" telah dihapus.`);
+        }
+
+        function resetDefaultPiketTypes() {
+            piketTypes = [...defaultPiketTypes];
+            editingPiketTypeIndex = null;
+            persistPiketTypes();
+            renderPiketTypesView();
+            renderTodayView();
+            showToast("Jenis Piket Direset 🔄", "Dikembalikan ke: Depan, Tengah, Dapur, Sumur, Belakang.");
         }
 
         // Tombol Selesaikan Piket Hari Ini (Menambah ke History)
@@ -373,6 +1050,12 @@
             
             // Cek apakah hari ini sudah dimasukkan ke history teratas agar tidak duplikat klik
             const todayStr = new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            const assignmentDetails = todaySchedule.crew
+                .map((name, idx) => {
+                    const areas = getAssignedPiketTypes(activeDayIndex, idx, name);
+                    return `${name} (${areas.length ? areas.join(' + ') : 'Belum diatur'})`;
+                })
+                .join(', ');
             
             // Buat entri riwayat baru
             const newHistoryItem = {
@@ -380,13 +1063,16 @@
                 day: todaySchedule.day,
                 crew: todaySchedule.crew,
                 status: "Selesai 🟢",
-                note: "Piket harian diselesaikan dengan sangat bersih dan tuntas!"
+                note: assignmentDetails
+                    ? `Pembagian tugas: ${assignmentDetails}`
+                    : "Piket harian diselesaikan dengan sangat bersih dan tuntas!"
             };
 
             historyData.unshift(newHistoryItem); // Tambah di awal array
             renderHistoryView();
+            rotateTodayPiketNext(true);
             
-            showToast("Hore! Piket Selesai 🎉", "Tugas piket hari ini telah berhasil dicatat ke riwayat.");
+            showToast("Hore! Piket Selesai 🎉", "Tugas piket dicatat ke riwayat & otomatis diputar ke giliran selanjutnya!");
             switchTab('history');
         }
 
@@ -395,6 +1081,140 @@
             historyData = [];
             renderHistoryView();
             showToast("Riwayat Dihapus 🗑️", "Semua data riwayat piket sebelumnya telah dibersihkan.");
+        }
+
+        // --- Fitur Data Santri (Tambah, Edit, Hapus, Cari) ---
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function persistSantriData() {
+            localStorage.setItem('piket-santri-data', JSON.stringify(santriData));
+        }
+
+        function renderSantriView() {
+            const container = document.getElementById('santri-list');
+            const badge = document.getElementById('santri-count-badge');
+            const query = (document.getElementById('santri-search')?.value || '').trim().toLowerCase();
+
+            badge.textContent = `Total: ${santriData.length} Santri`;
+
+            const filtered = santriData.filter(s =>
+                s.name.toLowerCase().includes(query) ||
+                (s.kamar || '').toLowerCase().includes(query) ||
+                (s.kelas || '').toLowerCase().includes(query)
+            );
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<p class="text-center text-gray-500 dark:text-slate-400 py-6 font-medium">Belum ada data santri yang cocok.</p>`;
+                return;
+            }
+
+            let html = '';
+            filtered.forEach((s, idx) => {
+                const kamarText = s.kamar ? escapeHtml(s.kamar) : '-';
+                const kelasText = s.kelas ? escapeHtml(s.kelas) : '-';
+                html += `
+                    <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 border-2 border-gray-700 dark:border-slate-600 bg-pastelCream dark:bg-slate-900/80 p-3.5 rounded-2xl shadow-[2px_2px_0px_#4a5568] dark:shadow-[2px_2px_0px_#020617]">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 shrink-0 rounded-full bg-pastelBlue dark:bg-sky-900/70 dark:text-sky-100 border-2 border-gray-700 dark:border-slate-600 flex items-center justify-center font-cute font-bold text-base">
+                                ${idx + 1}
+                            </div>
+                            <div class="min-w-0">
+                                <h4 class="font-bold text-gray-800 dark:text-slate-100 text-sm sm:text-base truncate">${escapeHtml(s.name)}</h4>
+                                <p class="text-xs text-gray-600 dark:text-slate-400 font-medium">
+                                    🏠 ${kamarText} • 📘 ${kelasText}
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0 ml-auto">
+                            <button onclick="editSantri(${s.id})" class="btn-cute bg-pastelYellow dark:bg-amber-800 dark:text-amber-100 text-xs px-3 py-1.5 rounded-xl font-cute font-bold hover:bg-amber-200 dark:hover:bg-amber-700 flex items-center gap-1">
+                                <i class="fa-solid fa-pen-to-square"></i> Edit
+                            </button>
+                            <button onclick="deleteSantri(${s.id})" class="btn-cute bg-pastelPink dark:bg-rose-800 dark:text-rose-100 text-xs px-3 py-1.5 rounded-xl font-cute font-bold hover:bg-red-200 dark:hover:bg-rose-700 flex items-center gap-1">
+                                <i class="fa-solid fa-trash-can"></i> Hapus
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function saveSantri(event) {
+            event.preventDefault();
+            const nameInput = document.getElementById('santri-name');
+            const kamarInput = document.getElementById('santri-kamar');
+            const kelasInput = document.getElementById('santri-kelas');
+
+            const name = nameInput.value.trim();
+            const kamar = kamarInput.value.trim();
+            const kelas = kelasInput.value.trim();
+
+            if (!name) return;
+
+            if (editingSantriId !== null) {
+                const idx = santriData.findIndex(s => s.id === editingSantriId);
+                if (idx !== -1) {
+                    santriData[idx] = { ...santriData[idx], name, kamar, kelas };
+                    showToast("Data Diperbarui ✏️", `Data santri "${name}" berhasil diperbarui.`);
+                }
+                cancelEditSantri();
+            } else {
+                const newId = Date.now();
+                santriData.unshift({ id: newId, name, kamar, kelas });
+                nameInput.value = '';
+                kamarInput.value = '';
+                kelasInput.value = '';
+                showToast("Santri Ditambahkan 🎉", `"${name}" berhasil ditambahkan ke data santri.`);
+            }
+
+            persistSantriData();
+            renderSantriView();
+            renderManageView();
+        }
+
+        function editSantri(id) {
+            const santri = santriData.find(s => s.id === id);
+            if (!santri) return;
+
+            editingSantriId = id;
+            document.getElementById('santri-name').value = santri.name;
+            document.getElementById('santri-kamar').value = santri.kamar || '';
+            document.getElementById('santri-kelas').value = santri.kelas || '';
+
+            document.getElementById('santri-form-title').textContent = '✏️ Edit Data Santri';
+            document.getElementById('santri-submit-btn').innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Simpan Perubahan';
+            document.getElementById('santri-cancel-btn').classList.remove('hidden');
+            document.getElementById('santri-name').focus();
+        }
+
+        function cancelEditSantri() {
+            editingSantriId = null;
+            document.getElementById('santri-name').value = '';
+            document.getElementById('santri-kamar').value = '';
+            document.getElementById('santri-kelas').value = '';
+
+            document.getElementById('santri-form-title').textContent = '➕ Tambah Santri Baru';
+            document.getElementById('santri-submit-btn').innerHTML = '<i class="fa-solid fa-plus"></i> Simpan Data Santri';
+            document.getElementById('santri-cancel-btn').classList.add('hidden');
+        }
+
+        function deleteSantri(id) {
+            const target = santriData.find(s => s.id === id);
+            santriData = santriData.filter(s => s.id !== id);
+            if (editingSantriId === id) {
+                cancelEditSantri();
+            }
+            persistSantriData();
+            renderSantriView();
+            renderManageView();
+            showToast("Santri Dihapus 🗑️", `Data "${target ? target.name : 'santri'}" berhasil dihapus.`);
         }
 
         // Fungsi Menampilkan Notifikasi Melayang Kustom (Pengganti alert())
