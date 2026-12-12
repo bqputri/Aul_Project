@@ -81,7 +81,7 @@
         html.dark .btn-cute:active {
             box-shadow: 1px 1px 0px #020617;
         }
-        /* Floating animations */
+        /* Floating & Chubby Character animations */
         @keyframes float {
             0% { transform: translateY(0px) rotate(0deg); }
             50% { transform: translateY(-10px) rotate(5deg); }
@@ -89,6 +89,154 @@
         }
         .floating-icon {
             animation: float 4s ease-in-out infinite;
+        }
+        @keyframes chubbySquish {
+            0%, 100% { transform: translateY(0px) scale(1, 1); }
+            30% { transform: translateY(-5px) scale(0.97, 1.04); }
+            60% { transform: translateY(1px) scale(1.04, 0.96); }
+        }
+        @keyframes chubbyBlink {
+            0%, 92%, 100% { transform: scaleY(1); }
+            96% { transform: scaleY(0.1); }
+        }
+        @keyframes chubbyEarL {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(-9deg); }
+        }
+        @keyframes chubbyEarR {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(9deg); }
+        }
+        @keyframes chubbyWave {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(16deg); }
+        }
+        @keyframes chubbySparkle {
+            0%, 100% { transform: translateY(0px) scale(0.9) rotate(0deg); opacity: 0.85; }
+            50% { transform: translateY(-4px) scale(1.15) rotate(12deg); opacity: 1; }
+        }
+        .chubby-squish {
+            transform-box: fill-box;
+            transform-origin: center bottom;
+            animation: chubbySquish 2.8s ease-in-out infinite;
+        }
+        .chubby-blink {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: chubbyBlink 3.6s ease-in-out infinite;
+        }
+        .chubby-ear-l {
+            transform-box: fill-box;
+            transform-origin: bottom center;
+            animation: chubbyEarL 2.2s ease-in-out infinite;
+        }
+        .chubby-ear-r {
+            transform-box: fill-box;
+            transform-origin: bottom center;
+            animation: chubbyEarR 2.2s ease-in-out infinite;
+        }
+        .chubby-wave {
+            transform-box: fill-box;
+            transform-origin: top center;
+            animation: chubbyWave 1.4s ease-in-out infinite;
+        }
+        .chubby-sparkle {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: chubbySparkle 2s ease-in-out infinite;
+        }
+        /* Animasi 3D Kartun Lucu */
+        .mascot-3d-stage {
+            perspective: 460px;
+            cursor: pointer;
+            user-select: none;
+        }
+        @keyframes mascot3dFloat {
+            0%, 100% {
+                transform: translateY(0px) rotateY(-10deg) rotateX(4deg) scale(1);
+            }
+            25% {
+                transform: translateY(-6px) rotateY(4deg) rotateX(-4deg) scale(1.03);
+            }
+            50% {
+                transform: translateY(-2px) rotateY(12deg) rotateX(3deg) scale(0.99);
+            }
+            75% {
+                transform: translateY(-7px) rotateY(-4deg) rotateX(-3deg) scale(1.03);
+            }
+        }
+        @keyframes mascot3dJump {
+            0% { transform: translateY(0) rotateY(0deg) scale(1); }
+            35% { transform: translateY(-16px) rotateY(180deg) scale(1.12); }
+            70% { transform: translateY(2px) rotateY(360deg) scale(0.95, 1.05); }
+            100% { transform: translateY(0) rotateY(360deg) scale(1); }
+        }
+        .mascot-3d-actor {
+            transform-style: preserve-3d;
+            animation: mascot3dFloat 4.2s ease-in-out infinite;
+            transition: transform 0.25s ease;
+            filter: drop-shadow(0 10px 10px rgba(15, 23, 42, 0.24));
+        }
+        .mascot-3d-stage:hover .mascot-3d-actor {
+            transform: scale(1.08) rotateY(14deg);
+        }
+        .mascot-3d-actor.is-jumping {
+            animation: mascot3dJump 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        /* Gestur Seluruh Badan Kartun 3D Islami */
+        @keyframes fullbodySway {
+            0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+            50% { transform: translateY(-4px) rotate(1.5deg); }
+        }
+        @keyframes headNod {
+            0%, 100% { transform: rotate(0deg) translateY(0px); }
+            50% { transform: rotate(3.5deg) translateY(1px); }
+        }
+        @keyframes armWaveR {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(-22deg); }
+        }
+        @keyframes armSweepL {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(14deg); }
+        }
+        @keyframes legStepL {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-2px) rotate(-4deg); }
+        }
+        @keyframes legStepR {
+            0%, 100% { transform: translateY(-2px) rotate(4deg); }
+            50% { transform: translateY(0px) rotate(0deg); }
+        }
+        .fullbody-sway {
+            transform-box: fill-box;
+            transform-origin: bottom center;
+            animation: fullbodySway 2.6s ease-in-out infinite;
+        }
+        .head-nod {
+            transform-box: fill-box;
+            transform-origin: bottom center;
+            animation: headNod 2.8s ease-in-out infinite;
+        }
+        .arm-wave-r {
+            transform-box: fill-box;
+            transform-origin: 20% 15%;
+            animation: armWaveR 1.3s ease-in-out infinite;
+        }
+        .arm-sweep-l {
+            transform-box: fill-box;
+            transform-origin: 80% 15%;
+            animation: armSweepL 1.8s ease-in-out infinite;
+        }
+        .leg-step-l {
+            transform-box: fill-box;
+            transform-origin: top center;
+            animation: legStepL 1.6s ease-in-out infinite;
+        }
+        .leg-step-r {
+            transform-box: fill-box;
+            transform-origin: top center;
+            animation: legStepR 1.6s ease-in-out infinite;
         }
     </style>
 </head>
@@ -492,95 +640,404 @@
         let rotationOffsets = loadRotationOffsets();
         let editingPiketTypeIndex = null;
 
-        // Kumpulan Hadits Kebersihan & Kata Penyemangat Piket + Karakter Chubby
+        // Pasangan Karakter 3D Estetik & Islami (Cewek & Cowok Bersama)
         const chubbyCharacters = {
             mochi: {
-                name: "Mochi Sapu",
-                svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 shrink-0 floating-icon" aria-hidden="true">
-                    <ellipse cx="40" cy="46" rx="28" ry="24" fill="#ffe5ec" stroke="#4a5568" stroke-width="3"/>
-                    <ellipse cx="40" cy="24" rx="14" ry="8" fill="#ffb3c6" stroke="#4a5568" stroke-width="2.5"/>
-                    <circle cx="30" cy="44" r="3.2" fill="#374151"/>
-                    <circle cx="50" cy="44" r="3.2" fill="#374151"/>
-                    <circle cx="29" cy="43" r="1" fill="#fff"/>
-                    <circle cx="49" cy="43" r="1" fill="#fff"/>
-                    <ellipse cx="23" cy="50" rx="4.5" ry="2.8" fill="#ff8fab" opacity="0.8"/>
-                    <ellipse cx="57" cy="50" rx="4.5" ry="2.8" fill="#ff8fab" opacity="0.8"/>
-                    <path d="M35 51 Q40 56 45 51" fill="none" stroke="#374151" stroke-width="2.5" stroke-linecap="round"/>
-                    <text x="61" y="24" font-size="12">✨</text>
+                name: "Naufal & Raisa",
+                svg: `<svg viewBox="0 0 215 155" class="w-36 h-28 sm:w-40 sm:h-32 shrink-0" aria-hidden="true">
+                    <defs>
+                        <radialGradient id="auraGold" cx="50%" cy="45%" r="50%">
+                            <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.85"/>
+                            <stop offset="70%" stop-color="#fde68a" stop-opacity="0.22"/>
+                            <stop offset="100%" stop-color="#fde68a" stop-opacity="0"/>
+                        </radialGradient>
+                        <radialGradient id="skinEst" cx="38%" cy="32%" r="70%">
+                            <stop offset="0%" stop-color="#fff8f1"/>
+                            <stop offset="65%" stop-color="#fed7aa"/>
+                            <stop offset="100%" stop-color="#e79c63"/>
+                        </radialGradient>
+                        <radialGradient id="kokoSage" cx="35%" cy="25%" r="75%">
+                            <stop offset="0%" stop-color="#d1fae5"/>
+                            <stop offset="55%" stop-color="#34d399"/>
+                            <stop offset="100%" stop-color="#065f46"/>
+                        </radialGradient>
+                        <radialGradient id="peciCream" cx="35%" cy="25%" r="75%">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="70%" stop-color="#f1f5f9"/>
+                            <stop offset="100%" stop-color="#94a3b8"/>
+                        </radialGradient>
+                        <radialGradient id="hijabDusty" cx="35%" cy="28%" r="72%">
+                            <stop offset="0%" stop-color="#ffe4e6"/>
+                            <stop offset="55%" stop-color="#f43f5e"/>
+                            <stop offset="100%" stop-color="#9f1239"/>
+                        </radialGradient>
+                        <radialGradient id="gamisCream" cx="35%" cy="25%" r="75%">
+                            <stop offset="0%" stop-color="#fffbeb"/>
+                            <stop offset="65%" stop-color="#fde68a"/>
+                            <stop offset="100%" stop-color="#d97706"/>
+                        </radialGradient>
+                    </defs>
+                    <!-- Aura Bintang Islami Bersama -->
+                    <ellipse cx="107" cy="72" rx="84" ry="54" fill="url(#auraGold)"/>
+                    <g class="chubby-sparkle" opacity="0.5">
+                        <rect x="75" y="38" width="64" height="64" rx="6" fill="none" stroke="#f59e0b" stroke-width="1.2"/>
+                        <rect x="75" y="38" width="64" height="64" rx="6" transform="rotate(45 107 70)" fill="none" stroke="#f59e0b" stroke-width="1.2"/>
+                    </g>
+                    <!-- COWOK (Naufal) di kiri -->
+                    <g transform="translate(0, 0)">
+                        <ellipse cx="62" cy="146" rx="28" ry="5" fill="#0f172a" opacity="0.18"/>
+                        <g class="fullbody-sway">
+                            <g class="leg-step-l">
+                                <rect x="46" y="114" width="11" height="20" rx="5" fill="#1e293b"/>
+                                <ellipse cx="50" cy="138" rx="9" ry="5" fill="#065f46"/>
+                            </g>
+                            <g class="leg-step-r">
+                                <rect x="67" y="114" width="11" height="20" rx="5" fill="#1e293b"/>
+                                <ellipse cx="74" cy="138" rx="9" ry="5" fill="#065f46"/>
+                            </g>
+                            <g class="arm-sweep-l">
+                                <path d="M38 78 Q21 90 25 106" fill="none" stroke="url(#kokoSage)" stroke-width="10.5" stroke-linecap="round"/>
+                                <circle cx="25" cy="107" r="4.8" fill="url(#skinEst)"/>
+                                <line x1="26" y1="107" x2="14" y2="56" stroke="#b45309" stroke-width="3.4" stroke-linecap="round"/>
+                                <path d="M19 104 L33 106 L36 128 L13 126 Z" fill="#eab308"/>
+                                <line x1="16" y1="120" x2="34" y2="121" stroke="#a16207" stroke-width="1.8"/>
+                            </g>
+                            <path d="M39 74 Q62 68 85 74 L89 104 Q62 109 35 104 Z" fill="url(#kokoSage)"/>
+                            <path d="M37 102 Q62 107 87 102 L88 122 Q62 127 36 122 Z" fill="#0f766e"/>
+                            <line x1="38" y1="115" x2="86" y2="115" stroke="#fde68a" stroke-width="1.6" stroke-dasharray="4 3"/>
+                            <path d="M54 72 L62 81 L70 72" fill="none" stroke="#fef3c7" stroke-width="2.2" stroke-linecap="round"/>
+                            <circle cx="62" cy="86" r="1.6" fill="#fef3c7"/>
+                            <circle cx="62" cy="93" r="1.6" fill="#fef3c7"/>
+                            <g class="arm-wave-r">
+                                <path d="M86 78 Q98 67 96 52" fill="none" stroke="url(#kokoSage)" stroke-width="10.5" stroke-linecap="round"/>
+                                <circle cx="96" cy="51" r="4.8" fill="url(#skinEst)"/>
+                            </g>
+                            <g class="head-nod">
+                                <ellipse cx="36" cy="49" rx="4.2" ry="5.8" fill="url(#skinEst)"/>
+                                <ellipse cx="88" cy="49" rx="4.2" ry="5.8" fill="url(#skinEst)"/>
+                                <ellipse cx="62" cy="47" rx="25" ry="24" fill="url(#skinEst)"/>
+                                <path d="M39 33 Q41 14 62 14 Q83 14 85 33 Q62 37 39 33 Z" fill="url(#peciCream)"/>
+                                <path d="M40 29 Q62 33 84 29" fill="none" stroke="#eab308" stroke-width="2.2"/>
+                                <path d="M46 39 Q51 36.5 55 39" fill="none" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
+                                <path d="M69 39 Q73 36.5 78 39" fill="none" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
+                                <g class="chubby-blink">
+                                    <ellipse cx="51" cy="48" rx="4.8" ry="5.8" fill="#292524"/>
+                                    <ellipse cx="73" cy="48" rx="4.8" ry="5.8" fill="#292524"/>
+                                    <circle cx="49.4" cy="45.6" r="2" fill="#ffffff"/>
+                                    <circle cx="71.4" cy="45.6" r="2" fill="#ffffff"/>
+                                </g>
+                                <ellipse cx="43" cy="55" rx="5.5" ry="2.8" fill="#fb7185" opacity="0.4"/>
+                                <ellipse cx="81" cy="55" rx="5.5" ry="2.8" fill="#fb7185" opacity="0.4"/>
+                                <path d="M56 57 Q62 62 68 57" fill="none" stroke="#9a3412" stroke-width="2" stroke-linecap="round"/>
+                            </g>
+                        </g>
+                    </g>
+                    <!-- CEWEK (Raisa) di kanan -->
+                    <g transform="translate(88, 2)">
+                        <ellipse cx="65" cy="144" rx="28" ry="5" fill="#0f172a" opacity="0.18"/>
+                        <g class="fullbody-sway">
+                            <g class="leg-step-l">
+                                <rect x="50" y="119" width="10" height="15" rx="5" fill="#ffe4e6"/>
+                                <ellipse cx="54" cy="138" rx="8.5" ry="4.8" fill="#be123c"/>
+                            </g>
+                            <g class="leg-step-r">
+                                <rect x="70" y="119" width="10" height="15" rx="5" fill="#ffe4e6"/>
+                                <ellipse cx="76" cy="138" rx="8.5" ry="4.8" fill="#be123c"/>
+                            </g>
+                            <g class="arm-sweep-l">
+                                <path d="M40 78 Q28 90 31 104" fill="none" stroke="url(#gamisCream)" stroke-width="10" stroke-linecap="round"/>
+                                <circle cx="31" cy="105" r="4.6" fill="url(#skinEst)"/>
+                            </g>
+                            <path d="M43 74 Q65 69 87 74 L98 124 Q65 130 32 124 Z" fill="url(#gamisCream)"/>
+                            <path d="M40 120 Q65 125 90 120" fill="none" stroke="#f43f5e" stroke-width="2" opacity="0.6"/>
+                            <g class="arm-wave-r">
+                                <path d="M90 78 Q106 68 103 53" fill="none" stroke="url(#gamisCream)" stroke-width="10" stroke-linecap="round"/>
+                                <circle cx="103" cy="52" r="4.6" fill="url(#skinEst)"/>
+                                <line x1="103" y1="52" x2="111" y2="30" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+                                <ellipse cx="113" cy="24" rx="7.5" ry="9.5" fill="#fda4af"/>
+                                <ellipse cx="113" cy="21" rx="5" ry="5" fill="#fef08a" opacity="0.85"/>
+                            </g>
+                            <g class="head-nod">
+                                <path d="M33 50 Q33 15 65 15 Q97 15 97 50 Q101 88 65 92 Q29 88 33 50 Z" fill="url(#hijabDusty)"/>
+                                <ellipse cx="65" cy="49" rx="20.5" ry="19.5" fill="url(#skinEst)"/>
+                                <circle cx="65" cy="76" r="4" fill="#fef08a"/>
+                                <circle cx="65" cy="76" r="2" fill="#ffffff"/>
+                                <path d="M51 40 Q55 38 59 40" fill="none" stroke="#78350f" stroke-width="1.5" stroke-linecap="round"/>
+                                <path d="M71 40 Q75 38 79 40" fill="none" stroke="#78350f" stroke-width="1.5" stroke-linecap="round"/>
+                                <g class="chubby-blink">
+                                    <ellipse cx="55" cy="49" rx="4.6" ry="5.6" fill="#292524"/>
+                                    <ellipse cx="75" cy="49" rx="4.6" ry="5.6" fill="#292524"/>
+                                    <circle cx="53.5" cy="46.8" r="1.9" fill="#ffffff"/>
+                                    <circle cx="73.5" cy="46.8" r="1.9" fill="#ffffff"/>
+                                </g>
+                                <ellipse cx="48" cy="55" rx="4.8" ry="2.6" fill="#fb7185" opacity="0.45"/>
+                                <ellipse cx="82" cy="55" rx="4.8" ry="2.6" fill="#fb7185" opacity="0.45"/>
+                                <path d="M59 57 Q65 62 71 57" fill="none" stroke="#9a3412" stroke-width="1.9" stroke-linecap="round"/>
+                            </g>
+                        </g>
+                    </g>
+                    <g class="chubby-sparkle">
+                        <path d="M106 10 A8 8 0 1 0 114 20 A6 6 0 1 1 106 10 Z" fill="#facc15"/>
+                    </g>
                 </svg>`
             },
             cat: {
-                name: "Kiko Kucing Chubby",
-                svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 shrink-0 floating-icon" aria-hidden="true">
-                    <polygon points="18,32 24,14 35,26" fill="#fde68a" stroke="#4a5568" stroke-width="3" stroke-linejoin="round"/>
-                    <polygon points="62,32 56,14 45,26" fill="#fde68a" stroke="#4a5568" stroke-width="3" stroke-linejoin="round"/>
-                    <ellipse cx="40" cy="48" rx="27" ry="23" fill="#fef3c7" stroke="#4a5568" stroke-width="3"/>
-                    <circle cx="30" cy="45" r="3.2" fill="#374151"/>
-                    <circle cx="50" cy="45" r="3.2" fill="#374151"/>
-                    <ellipse cx="22" cy="51" rx="4.5" ry="2.6" fill="#fca5a5" opacity="0.85"/>
-                    <ellipse cx="58" cy="51" rx="4.5" ry="2.6" fill="#fca5a5" opacity="0.85"/>
-                    <path d="M36 51 Q40 55 44 51" fill="none" stroke="#374151" stroke-width="2.5" stroke-linecap="round"/>
-                    <line x1="12" y1="47" x2="20" y2="48" stroke="#4a5568" stroke-width="2" stroke-linecap="round"/>
-                    <line x1="68" y1="47" x2="60" y2="48" stroke="#4a5568" stroke-width="2" stroke-linecap="round"/>
-                    <text x="58" y="24" font-size="12">🧹</text>
+                name: "Zidan & Hana",
+                svg: `<svg viewBox="0 0 215 155" class="w-36 h-28 sm:w-40 sm:h-32 shrink-0" aria-hidden="true">
+                    <defs>
+                        <radialGradient id="auraGold" cx="50%" cy="45%" r="50%">
+                            <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.85"/>
+                            <stop offset="70%" stop-color="#fde68a" stop-opacity="0.22"/>
+                            <stop offset="100%" stop-color="#fde68a" stop-opacity="0"/>
+                        </radialGradient>
+                        <radialGradient id="skinEst" cx="38%" cy="32%" r="70%">
+                            <stop offset="0%" stop-color="#fff8f1"/>
+                            <stop offset="65%" stop-color="#fed7aa"/>
+                            <stop offset="100%" stop-color="#e79c63"/>
+                        </radialGradient>
+                        <radialGradient id="kokoNavy" cx="35%" cy="25%" r="75%">
+                            <stop offset="0%" stop-color="#93c5fd"/>
+                            <stop offset="55%" stop-color="#1e40af"/>
+                            <stop offset="100%" stop-color="#0f172a"/>
+                        </radialGradient>
+                        <radialGradient id="peciNavy" cx="35%" cy="25%" r="75%">
+                            <stop offset="0%" stop-color="#475569"/>
+                            <stop offset="70%" stop-color="#1e293b"/>
+                            <stop offset="100%" stop-color="#020617"/>
+                        </radialGradient>
+                        <radialGradient id="hijabMintEst" cx="35%" cy="28%" r="72%">
+                            <stop offset="0%" stop-color="#d1fae5"/>
+                            <stop offset="55%" stop-color="#10b981"/>
+                            <stop offset="100%" stop-color="#065f46"/>
+                        </radialGradient>
+                        <radialGradient id="gamisIvory" cx="35%" cy="25%" r="75%">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="65%" stop-color="#e2e8f0"/>
+                            <stop offset="100%" stop-color="#64748b"/>
+                        </radialGradient>
+                    </defs>
+                    <ellipse cx="107" cy="72" rx="84" ry="54" fill="url(#auraGold)"/>
+                    <!-- COWOK (Zidan) di kiri -->
+                    <g transform="translate(0, 0)">
+                        <ellipse cx="62" cy="146" rx="28" ry="5" fill="#0f172a" opacity="0.18"/>
+                        <g class="fullbody-sway">
+                            <g class="leg-step-l">
+                                <rect x="46" y="114" width="11" height="20" rx="5" fill="#334155"/>
+                                <ellipse cx="50" cy="138" rx="9" ry="5" fill="#1e3a8a"/>
+                            </g>
+                            <g class="leg-step-r">
+                                <rect x="67" y="114" width="11" height="20" rx="5" fill="#334155"/>
+                                <ellipse cx="74" cy="138" rx="9" ry="5" fill="#1e3a8a"/>
+                            </g>
+                            <g class="arm-sweep-l">
+                                <path d="M38 78 Q21 88 25 103" fill="none" stroke="url(#kokoNavy)" stroke-width="10.5" stroke-linecap="round"/>
+                                <circle cx="25" cy="104" r="4.8" fill="url(#skinEst)"/>
+                            </g>
+                            <path d="M39 74 Q62 68 85 74 L91 122 Q62 127 33 122 Z" fill="url(#kokoNavy)"/>
+                            <path d="M54 72 L62 81 L70 72" fill="none" stroke="#fde68a" stroke-width="2.2" stroke-linecap="round"/>
+                            <line x1="62" y1="82" x2="62" y2="104" stroke="#fde68a" stroke-width="1.8" stroke-dasharray="3 3"/>
+                            <g class="arm-wave-r">
+                                <path d="M86 78 Q98 67 96 52" fill="none" stroke="url(#kokoNavy)" stroke-width="10.5" stroke-linecap="round"/>
+                                <circle cx="96" cy="51" r="4.8" fill="url(#skinEst)"/>
+                            </g>
+                            <g class="head-nod">
+                                <ellipse cx="36" cy="49" rx="4.2" ry="5.8" fill="url(#skinEst)"/>
+                                <ellipse cx="88" cy="49" rx="4.2" ry="5.8" fill="url(#skinEst)"/>
+                                <ellipse cx="62" cy="47" rx="25" ry="24" fill="url(#skinEst)"/>
+                                <path d="M39 33 Q41 14 62 14 Q83 14 85 33 Q62 37 39 33 Z" fill="url(#peciNavy)"/>
+                                <path d="M40 29 Q62 33 84 29" fill="none" stroke="#fde68a" stroke-width="2"/>
+                                <path d="M46 39 Q51 36.5 55 39" fill="none" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
+                                <path d="M69 39 Q73 36.5 78 39" fill="none" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
+                                <g class="chubby-blink">
+                                    <ellipse cx="51" cy="48" rx="4.8" ry="5.8" fill="#292524"/>
+                                    <ellipse cx="73" cy="48" rx="4.8" ry="5.8" fill="#292524"/>
+                                    <circle cx="49.4" cy="45.6" r="2" fill="#ffffff"/>
+                                    <circle cx="71.4" cy="45.6" r="2" fill="#ffffff"/>
+                                </g>
+                                <ellipse cx="43" cy="55" rx="5.5" ry="2.8" fill="#fb7185" opacity="0.4"/>
+                                <ellipse cx="81" cy="55" rx="5.5" ry="2.8" fill="#fb7185" opacity="0.4"/>
+                                <path d="M56 57 Q62 62 68 57" fill="none" stroke="#9a3412" stroke-width="2" stroke-linecap="round"/>
+                            </g>
+                        </g>
+                    </g>
+                    <!-- CEWEK (Hana) di kanan -->
+                    <g transform="translate(88, 2)">
+                        <ellipse cx="65" cy="144" rx="28" ry="5" fill="#0f172a" opacity="0.18"/>
+                        <g class="fullbody-sway">
+                            <g class="leg-step-l">
+                                <rect x="50" y="119" width="10" height="15" rx="5" fill="#d1fae5"/>
+                                <ellipse cx="54" cy="138" rx="8.5" ry="4.8" fill="#047857"/>
+                            </g>
+                            <g class="leg-step-r">
+                                <rect x="70" y="119" width="10" height="15" rx="5" fill="#d1fae5"/>
+                                <ellipse cx="76" cy="138" rx="8.5" ry="4.8" fill="#047857"/>
+                            </g>
+                            <g class="arm-sweep-l">
+                                <path d="M40 78 Q28 90 31 104" fill="none" stroke="url(#gamisIvory)" stroke-width="10" stroke-linecap="round"/>
+                                <circle cx="31" cy="105" r="4.6" fill="url(#skinEst)"/>
+                            </g>
+                            <path d="M43 74 Q65 69 87 74 L98 124 Q65 130 32 124 Z" fill="url(#gamisIvory)"/>
+                            <g class="arm-wave-r">
+                                <path d="M90 78 Q106 68 103 53" fill="none" stroke="url(#gamisIvory)" stroke-width="10" stroke-linecap="round"/>
+                                <circle cx="103" cy="52" r="4.6" fill="url(#skinEst)"/>
+                                <rect x="96" y="42" width="16" height="12" rx="3" transform="rotate(10 104 48)" fill="#a7f3d0"/>
+                            </g>
+                            <g class="head-nod">
+                                <path d="M33 50 Q33 15 65 15 Q97 15 97 50 Q101 88 65 92 Q29 88 33 50 Z" fill="url(#hijabMintEst)"/>
+                                <ellipse cx="65" cy="49" rx="20.5" ry="19.5" fill="url(#skinEst)"/>
+                                <circle cx="65" cy="76" r="4" fill="#fde047"/>
+                                <path d="M51 40 Q55 38 59 40" fill="none" stroke="#78350f" stroke-width="1.5" stroke-linecap="round"/>
+                                <path d="M71 40 Q75 38 79 40" fill="none" stroke="#78350f" stroke-width="1.5" stroke-linecap="round"/>
+                                <g class="chubby-blink">
+                                    <ellipse cx="55" cy="49" rx="4.6" ry="5.6" fill="#292524"/>
+                                    <ellipse cx="75" cy="49" rx="4.6" ry="5.6" fill="#292524"/>
+                                    <circle cx="53.5" cy="46.8" r="1.9" fill="#ffffff"/>
+                                    <circle cx="73.5" cy="46.8" r="1.9" fill="#ffffff"/>
+                                </g>
+                                <ellipse cx="48" cy="55" rx="4.8" ry="2.6" fill="#fb7185" opacity="0.45"/>
+                                <ellipse cx="82" cy="55" rx="4.8" ry="2.6" fill="#fb7185" opacity="0.45"/>
+                                <path d="M59 57 Q65 62 71 57" fill="none" stroke="#9a3412" stroke-width="1.9" stroke-linecap="round"/>
+                            </g>
+                        </g>
+                    </g>
+                    <g class="chubby-sparkle">
+                        <polygon points="107,10 109.5,16 116,16 111,20 113,26 107,22 101,26 103,20 98,16 104.5,16" fill="#fde047"/>
+                    </g>
                 </svg>`
             },
             bunny: {
-                name: "Boba Kelinci Gembul",
-                svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 shrink-0 floating-icon" aria-hidden="true">
-                    <ellipse cx="29" cy="20" rx="6.5" ry="15" fill="#d4f0fc" stroke="#4a5568" stroke-width="3"/>
-                    <ellipse cx="51" cy="20" rx="6.5" ry="15" fill="#d4f0fc" stroke="#4a5568" stroke-width="3"/>
-                    <ellipse cx="40" cy="50" rx="26" ry="21" fill="#e0f2fe" stroke="#4a5568" stroke-width="3"/>
-                    <circle cx="31" cy="47" r="3.2" fill="#374151"/>
-                    <circle cx="49" cy="47" r="3.2" fill="#374151"/>
-                    <ellipse cx="23" cy="53" rx="4.5" ry="2.6" fill="#f9a8d4" opacity="0.85"/>
-                    <ellipse cx="57" cy="53" rx="4.5" ry="2.6" fill="#f9a8d4" opacity="0.85"/>
-                    <path d="M36 53 Q40 57 44 53" fill="none" stroke="#374151" stroke-width="2.5" stroke-linecap="round"/>
-                    <text x="60" y="28" font-size="12">🌸</text>
-                </svg>`
-            },
-            bear: {
-                name: "Milo Beruang Bulat",
-                svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 shrink-0 floating-icon" aria-hidden="true">
-                    <circle cx="21" cy="28" r="8" fill="#fed7aa" stroke="#4a5568" stroke-width="3"/>
-                    <circle cx="59" cy="28" r="8" fill="#fed7aa" stroke="#4a5568" stroke-width="3"/>
-                    <ellipse cx="40" cy="48" rx="27" ry="23" fill="#ffedd5" stroke="#4a5568" stroke-width="3"/>
-                    <ellipse cx="40" cy="52" rx="10" ry="7" fill="#fff" opacity="0.85"/>
-                    <circle cx="30" cy="43" r="3.2" fill="#374151"/>
-                    <circle cx="50" cy="43" r="3.2" fill="#374151"/>
-                    <ellipse cx="22" cy="49" rx="4.5" ry="2.6" fill="#fda4af" opacity="0.85"/>
-                    <ellipse cx="58" cy="49" rx="4.5" ry="2.6" fill="#fda4af" opacity="0.85"/>
-                    <path d="M36 52 Q40 56 44 52" fill="none" stroke="#374151" stroke-width="2.5" stroke-linecap="round"/>
-                    <text x="58" y="22" font-size="12">⭐</text>
-                </svg>`
-            },
-            frog: {
-                name: "Kero Kodok Gemoy",
-                svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 shrink-0 floating-icon" aria-hidden="true">
-                    <circle cx="26" cy="30" r="9" fill="#bbf7d0" stroke="#4a5568" stroke-width="3"/>
-                    <circle cx="54" cy="30" r="9" fill="#bbf7d0" stroke="#4a5568" stroke-width="3"/>
-                    <ellipse cx="40" cy="50" rx="28" ry="20" fill="#dcfce7" stroke="#4a5568" stroke-width="3"/>
-                    <circle cx="26" cy="30" r="3.5" fill="#374151"/>
-                    <circle cx="54" cy="30" r="3.5" fill="#374151"/>
-                    <ellipse cx="22" cy="52" rx="5" ry="2.8" fill="#fda4af" opacity="0.85"/>
-                    <ellipse cx="58" cy="52" rx="5" ry="2.8" fill="#fda4af" opacity="0.85"/>
-                    <path d="M33 53 Q40 59 47 53" fill="none" stroke="#374151" stroke-width="2.5" stroke-linecap="round"/>
-                    <text x="60" y="22" font-size="12">🌿</text>
-                </svg>`
-            },
-            cloud: {
-                name: "Puffy Awan Segar",
-                svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 shrink-0 floating-icon" aria-hidden="true">
-                    <path d="M22 58 Q12 58 12 47 Q12 37 22 36 Q25 23 39 23 Q52 23 56 35 Q68 36 68 47 Q68 58 56 58 Z" fill="#f3e8ff" stroke="#4a5568" stroke-width="3" stroke-linejoin="round"/>
-                    <circle cx="31" cy="44" r="3" fill="#374151"/>
-                    <circle cx="49" cy="44" r="3" fill="#374151"/>
-                    <ellipse cx="24" cy="49" rx="4" ry="2.4" fill="#f9a8d4" opacity="0.85"/>
-                    <ellipse cx="56" cy="49" rx="4" ry="2.4" fill="#f9a8d4" opacity="0.85"/>
-                    <path d="M36 49 Q40 53 44 49" fill="none" stroke="#374151" stroke-width="2.5" stroke-linecap="round"/>
-                    <text x="58" y="24" font-size="12">💧</text>
+                name: "Rayyan & Aisyah",
+                svg: `<svg viewBox="0 0 215 155" class="w-36 h-28 sm:w-40 sm:h-32 shrink-0" aria-hidden="true">
+                    <defs>
+                        <radialGradient id="auraGold" cx="50%" cy="45%" r="50%">
+                            <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.85"/>
+                            <stop offset="70%" stop-color="#fde68a" stop-opacity="0.22"/>
+                            <stop offset="100%" stop-color="#fde68a" stop-opacity="0"/>
+                        </radialGradient>
+                        <radialGradient id="skinEst" cx="38%" cy="32%" r="70%">
+                            <stop offset="0%" stop-color="#fff8f1"/>
+                            <stop offset="65%" stop-color="#fed7aa"/>
+                            <stop offset="100%" stop-color="#e79c63"/>
+                        </radialGradient>
+                        <radialGradient id="peciCream" cx="35%" cy="25%" r="75%">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="70%" stop-color="#f1f5f9"/>
+                            <stop offset="100%" stop-color="#94a3b8"/>
+                        </radialGradient>
+                        <radialGradient id="kokoOlive" cx="35%" cy="25%" r="75%">
+                            <stop offset="0%" stop-color="#fef3c7"/>
+                            <stop offset="55%" stop-color="#d97706"/>
+                            <stop offset="100%" stop-color="#78350f"/>
+                        </radialGradient>
+                        <radialGradient id="hijabLavEst" cx="35%" cy="28%" r="72%">
+                            <stop offset="0%" stop-color="#f3e8ff"/>
+                            <stop offset="55%" stop-color="#a855f7"/>
+                            <stop offset="100%" stop-color="#6b21a8"/>
+                        </radialGradient>
+                        <radialGradient id="gamisTealEst" cx="35%" cy="25%" r="75%">
+                            <stop offset="0%" stop-color="#ccfbf1"/>
+                            <stop offset="60%" stop-color="#14b8a6"/>
+                            <stop offset="100%" stop-color="#115e59"/>
+                        </radialGradient>
+                    </defs>
+                    <ellipse cx="107" cy="72" rx="84" ry="54" fill="url(#auraGold)"/>
+                    <!-- COWOK (Rayyan) di kiri -->
+                    <g transform="translate(0, 0)">
+                        <ellipse cx="62" cy="146" rx="28" ry="5" fill="#0f172a" opacity="0.18"/>
+                        <g class="fullbody-sway">
+                            <g class="leg-step-l">
+                                <rect x="46" y="114" width="11" height="20" rx="5" fill="#1e293b"/>
+                                <ellipse cx="50" cy="138" rx="9" ry="5" fill="#b45309"/>
+                            </g>
+                            <g class="leg-step-r">
+                                <rect x="67" y="114" width="11" height="20" rx="5" fill="#1e293b"/>
+                                <ellipse cx="74" cy="138" rx="9" ry="5" fill="#b45309"/>
+                            </g>
+                            <g class="arm-sweep-l">
+                                <path d="M38 78 Q21 88 25 103" fill="none" stroke="url(#kokoOlive)" stroke-width="10.5" stroke-linecap="round"/>
+                                <circle cx="25" cy="104" r="4.8" fill="url(#skinEst)"/>
+                                <path d="M14 106 L34 106 L31 124 L17 124 Z" fill="#0d9488"/>
+                                <rect x="12" y="103" width="24" height="4" rx="2" fill="#0f766e"/>
+                            </g>
+                            <path d="M39 74 Q62 68 85 74 L89 108 Q62 113 35 108 Z" fill="url(#kokoOlive)"/>
+                            <path d="M37 105 Q62 110 87 105 L88 122 Q62 127 36 122 Z" fill="#1e293b"/>
+                            <path d="M54 72 L62 81 L70 72" fill="none" stroke="#fef3c7" stroke-width="2.2" stroke-linecap="round"/>
+                            <g class="arm-wave-r">
+                                <path d="M86 78 Q98 67 96 52" fill="none" stroke="url(#kokoOlive)" stroke-width="10.5" stroke-linecap="round"/>
+                                <circle cx="96" cy="51" r="4.8" fill="url(#skinEst)"/>
+                            </g>
+                            <g class="head-nod">
+                                <ellipse cx="36" cy="49" rx="4.2" ry="5.8" fill="url(#skinEst)"/>
+                                <ellipse cx="88" cy="49" rx="4.2" ry="5.8" fill="url(#skinEst)"/>
+                                <ellipse cx="62" cy="47" rx="25" ry="24" fill="url(#skinEst)"/>
+                                <path d="M39 33 Q41 14 62 14 Q83 14 85 33 Q62 37 39 33 Z" fill="url(#peciCream)"/>
+                                <path d="M40 29 Q62 33 84 29" fill="none" stroke="#d97706" stroke-width="2.2"/>
+                                <path d="M46 39 Q51 36.5 55 39" fill="none" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
+                                <path d="M69 39 Q73 36.5 78 39" fill="none" stroke="#78350f" stroke-width="1.6" stroke-linecap="round"/>
+                                <g class="chubby-blink">
+                                    <ellipse cx="51" cy="48" rx="4.8" ry="5.8" fill="#292524"/>
+                                    <ellipse cx="73" cy="48" rx="4.8" ry="5.8" fill="#292524"/>
+                                    <circle cx="49.4" cy="45.6" r="2" fill="#ffffff"/>
+                                    <circle cx="71.4" cy="45.6" r="2" fill="#ffffff"/>
+                                </g>
+                                <ellipse cx="43" cy="55" rx="5.5" ry="2.8" fill="#fb7185" opacity="0.4"/>
+                                <ellipse cx="81" cy="55" rx="5.5" ry="2.8" fill="#fb7185" opacity="0.4"/>
+                                <path d="M56 57 Q62 62 68 57" fill="none" stroke="#9a3412" stroke-width="2" stroke-linecap="round"/>
+                            </g>
+                        </g>
+                    </g>
+                    <!-- CEWEK (Aisyah) di kanan -->
+                    <g transform="translate(88, 2)">
+                        <ellipse cx="65" cy="144" rx="28" ry="5" fill="#0f172a" opacity="0.18"/>
+                        <g class="fullbody-sway">
+                            <g class="leg-step-l">
+                                <rect x="50" y="119" width="10" height="15" rx="5" fill="#f3e8ff"/>
+                                <ellipse cx="54" cy="138" rx="8.5" ry="4.8" fill="#7e22ce"/>
+                            </g>
+                            <g class="leg-step-r">
+                                <rect x="70" y="119" width="10" height="15" rx="5" fill="#f3e8ff"/>
+                                <ellipse cx="76" cy="138" rx="8.5" ry="4.8" fill="#7e22ce"/>
+                            </g>
+                            <g class="arm-sweep-l">
+                                <path d="M40 78 Q28 90 31 104" fill="none" stroke="url(#gamisTealEst)" stroke-width="10" stroke-linecap="round"/>
+                                <circle cx="31" cy="105" r="4.6" fill="url(#skinEst)"/>
+                            </g>
+                            <path d="M43 74 Q65 69 87 74 L98 124 Q65 130 32 124 Z" fill="url(#gamisTealEst)"/>
+                            <g class="arm-wave-r">
+                                <path d="M90 78 Q106 68 103 53" fill="none" stroke="url(#gamisTealEst)" stroke-width="10" stroke-linecap="round"/>
+                                <circle cx="103" cy="52" r="4.6" fill="url(#skinEst)"/>
+                                <rect x="97" y="37" width="12" height="16" rx="3" fill="#38bdf8"/>
+                                <rect x="100" y="32" width="6" height="5" rx="1.5" fill="#e0f2fe"/>
+                            </g>
+                            <g class="head-nod">
+                                <path d="M33 50 Q33 15 65 15 Q97 15 97 50 Q101 88 65 92 Q29 88 33 50 Z" fill="url(#hijabLavEst)"/>
+                                <ellipse cx="65" cy="49" rx="20.5" ry="19.5" fill="url(#skinEst)"/>
+                                <circle cx="65" cy="76" r="4" fill="#fde047"/>
+                                <path d="M51 40 Q55 38 59 40" fill="none" stroke="#78350f" stroke-width="1.5" stroke-linecap="round"/>
+                                <path d="M71 40 Q75 38 79 40" fill="none" stroke="#78350f" stroke-width="1.5" stroke-linecap="round"/>
+                                <g class="chubby-blink">
+                                    <ellipse cx="55" cy="49" rx="4.6" ry="5.6" fill="#292524"/>
+                                    <ellipse cx="75" cy="49" rx="4.6" ry="5.6" fill="#292524"/>
+                                    <circle cx="53.5" cy="46.8" r="1.9" fill="#ffffff"/>
+                                    <circle cx="73.5" cy="46.8" r="1.9" fill="#ffffff"/>
+                                </g>
+                                <ellipse cx="48" cy="55" rx="4.8" ry="2.6" fill="#fb7185" opacity="0.45"/>
+                                <ellipse cx="82" cy="55" rx="4.8" ry="2.6" fill="#fb7185" opacity="0.45"/>
+                                <path d="M59 57 Q65 62 71 57" fill="none" stroke="#9a3412" stroke-width="1.9" stroke-linecap="round"/>
+                            </g>
+                        </g>
+                    </g>
+                    <g class="chubby-sparkle">
+                        <path d="M106 10 A8 8 0 1 0 114 20 A6 6 0 1 1 106 10 Z" fill="#facc15"/>
+                    </g>
                 </svg>`
             }
         };
+        chubbyCharacters.cat = chubbyCharacters.mochi;
+        chubbyCharacters.bunny = chubbyCharacters.mochi;
+        chubbyCharacters.bear = chubbyCharacters.mochi;
+        chubbyCharacters.frog = chubbyCharacters.mochi;
+        chubbyCharacters.cloud = chubbyCharacters.mochi;
 
         const motivationQuotes = [
             {
@@ -694,8 +1151,10 @@
                     </div>
                 </div>
                 <div class="bg-pastelCream dark:bg-slate-900/80 border-2 border-dashed border-gray-700 dark:border-slate-500 p-3.5 rounded-2xl flex items-center gap-3">
-                    <div class="flex flex-col items-center shrink-0">
-                        ${mascot.svg}
+                    <div onclick="triggerMascotJump(this)" title="Klik untuk melihat gerakan 3D!" class="mascot-3d-stage flex flex-col items-center shrink-0">
+                        <div class="mascot-3d-actor">
+                            ${mascot.svg}
+                        </div>
                         <span class="text-[10px] font-cute font-bold text-rose-600 dark:text-rose-300 mt-0.5">${mascot.name}</span>
                     </div>
                     <div class="text-xs sm:text-sm font-semibold text-gray-700 dark:text-slate-200">
@@ -703,6 +1162,15 @@
                     </div>
                 </div>
             `;
+        }
+
+        function triggerMascotJump(stageEl) {
+            const actor = stageEl.querySelector('.mascot-3d-actor');
+            if (!actor) return;
+            actor.classList.remove('is-jumping');
+            void actor.offsetWidth;
+            actor.classList.add('is-jumping');
+            setTimeout(() => actor.classList.remove('is-jumping'), 800);
         }
 
         function nextMotivationQuote() {
