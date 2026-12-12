@@ -92,7 +92,7 @@
         }
     </style>
 </head>
-<body class="min-h-screen text-gray-700 dark:text-slate-200 p-4 sm:p-6 md:p-8 flex flex-col items-center">
+<body class="min-h-screen text-gray-700 dark:text-slate-200 p-4 sm:p-6 md:p-8 pb-28 sm:pb-28 flex flex-col items-center">
 
     <!-- Tombol Mode Gelap / Terang -->
     <div class="w-full max-w-xl flex justify-end mb-3">
@@ -124,26 +124,25 @@
         </p>
     </header>
 
-    <!-- Menu Navigasi Tab -->
-    <div class="flex flex-wrap justify-center gap-3 mb-6">
-        <button onclick="switchTab('today')" id="btn-today" class="btn-cute px-5 py-2.5 rounded-xl font-cute bg-pastelGreen dark:bg-emerald-700 text-gray-800 dark:text-white text-sm sm:text-base font-bold flex items-center gap-2">
-            <i class="fa-solid fa-broom"></i> Hari Ini
-        </button>
-        <button onclick="switchTab('history')" id="btn-history" class="btn-cute px-5 py-2.5 rounded-xl font-cute bg-white dark:bg-slate-800 text-gray-800 dark:text-slate-200 text-sm sm:text-base font-bold flex items-center gap-2">
-            <i class="fa-solid fa-clock-rotate-left"></i> Riwayat Piket
-        </button>
-        <button onclick="switchTab('manage')" id="btn-manage" class="btn-cute px-5 py-2.5 rounded-xl font-cute bg-white dark:bg-slate-800 text-gray-800 dark:text-slate-200 text-sm sm:text-base font-bold flex items-center gap-2">
-            <i class="fa-solid fa-users-gear"></i> Atur Petugas
-        </button>
-        <button onclick="switchTab('santri')" id="btn-santri" class="btn-cute px-5 py-2.5 rounded-xl font-cute bg-white dark:bg-slate-800 text-gray-800 dark:text-slate-200 text-sm sm:text-base font-bold flex items-center gap-2">
-            <i class="fa-solid fa-user-graduate"></i> Data Santri
-        </button>
-    </div>
-
     <!-- Konten Utama: TAB HARI INI -->
     <main id="tab-today" class="w-full max-w-xl space-y-6">
+        <!-- Kartu Kata Penyemangat & Hadits Kebersihan -->
+        <div id="motivation-card" class="card-cute bg-pastelPurple/60 dark:bg-indigo-950/80 p-6">
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+                <h3 class="font-cute text-lg font-bold flex items-center gap-2 text-gray-800 dark:text-indigo-100">
+                    <i class="fa-solid fa-book-quran text-emerald-600 dark:text-emerald-400"></i> Penyemangat Piket & Hadits ✨
+                </h3>
+                <button onclick="nextMotivationQuote()" class="btn-cute bg-white dark:bg-slate-800 text-gray-800 dark:text-amber-300 text-xs px-3 py-1 rounded-xl font-cute font-bold hover:scale-105 transition-transform flex items-center gap-1">
+                    <i class="fa-solid fa-arrows-rotate"></i> Ganti Kutipan
+                </button>
+            </div>
+            <div id="motivation-card-body" class="space-y-3">
+                <!-- Dirender via JS -->
+            </div>
+        </div>
+
         <!-- Kotak Hari Ini -->
-        <div class="card-cute bg-white dark:bg-slate-800 p-6 sm:p-8 relative overflow-hidden">
+        <div id="today-duty-card" class="card-cute bg-white dark:bg-slate-800 p-6 sm:p-8 relative overflow-hidden">
             <!-- Dekorasi Ikon Latar -->
             <div class="absolute -right-6 -bottom-6 text-9xl opacity-10 pointer-events-none">
                 <i class="fa-solid fa-spray-can-sparkles"></i>
@@ -183,21 +182,6 @@
                 <button onclick="completeTodayPiket()" class="w-full py-3 bg-pastelGreen dark:bg-emerald-700 dark:text-white btn-cute font-cute text-lg font-bold rounded-2xl flex items-center justify-center gap-2 hover:bg-emerald-300 dark:hover:bg-emerald-600">
                     <i class="fa-solid fa-circle-check"></i> Tandai Piket Hari Ini Selesai! ✨
                 </button>
-            </div>
-        </div>
-
-        <!-- Kartu Kata Penyemangat & Hadits Kebersihan -->
-        <div class="card-cute bg-pastelPurple/60 dark:bg-indigo-950/80 p-6">
-            <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
-                <h3 class="font-cute text-lg font-bold flex items-center gap-2 text-gray-800 dark:text-indigo-100">
-                    <i class="fa-solid fa-book-quran text-emerald-600 dark:text-emerald-400"></i> Penyemangat Piket & Hadits ✨
-                </h3>
-                <button onclick="nextMotivationQuote()" class="btn-cute bg-white dark:bg-slate-800 text-gray-800 dark:text-amber-300 text-xs px-3 py-1 rounded-xl font-cute font-bold hover:scale-105 transition-transform flex items-center gap-1">
-                    <i class="fa-solid fa-arrows-rotate"></i> Ganti Kutipan
-                </button>
-            </div>
-            <div id="motivation-card-body" class="space-y-3">
-                <!-- Dirender via JS -->
             </div>
         </div>
 
@@ -335,6 +319,26 @@
         Dibuat dengan ❤️ untuk kebersihan bersama • Piket Ceria 2026
     </footer>
 
+    <!-- Bottom Navigation Bar -->
+    <nav id="bottom-nav" aria-label="Navigasi Bawah" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-xl bg-white/95 dark:bg-slate-800/95 backdrop-blur-md border-[3px] border-gray-700 dark:border-slate-600 shadow-[4px_4px_0px_#4a5568] dark:shadow-[4px_4px_0px_#020617] rounded-2xl p-1.5 grid grid-cols-4 gap-1.5">
+        <button onclick="switchTab('today', true)" id="bnav-today" class="btn-cute py-2 px-1 rounded-xl font-cute bg-pastelGreen dark:bg-emerald-700 text-gray-800 dark:text-white text-[11px] sm:text-xs font-bold flex flex-col items-center justify-center gap-0.5">
+            <i class="fa-solid fa-broom text-sm sm:text-base"></i>
+            <span>Hari Ini</span>
+        </button>
+        <button onclick="switchTab('history', true)" id="bnav-history" class="py-2 px-1 rounded-xl font-cute bg-transparent text-gray-600 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-700/60 text-[11px] sm:text-xs font-bold flex flex-col items-center justify-center gap-0.5 transition-colors">
+            <i class="fa-solid fa-clock-rotate-left text-sm sm:text-base"></i>
+            <span>Riwayat</span>
+        </button>
+        <button onclick="switchTab('manage', true)" id="bnav-manage" class="py-2 px-1 rounded-xl font-cute bg-transparent text-gray-600 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-700/60 text-[11px] sm:text-xs font-bold flex flex-col items-center justify-center gap-0.5 transition-colors">
+            <i class="fa-solid fa-users-gear text-sm sm:text-base"></i>
+            <span>Atur</span>
+        </button>
+        <button onclick="switchTab('santri', true)" id="bnav-santri" class="py-2 px-1 rounded-xl font-cute bg-transparent text-gray-600 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-700/60 text-[11px] sm:text-xs font-bold flex flex-col items-center justify-center gap-0.5 transition-colors">
+            <i class="fa-solid fa-user-graduate text-sm sm:text-base"></i>
+            <span>Santri</span>
+        </button>
+    </nav>
+
     <!-- Script Logika & Data -->
     <script>
         // Data Jadwal Piket Mingguan Default & Persistensi localStorage
@@ -343,13 +347,30 @@
             { day: "Selasa", crew: ["Dewi Lestari", "Rian Pratama", "Mega Putri"] },
             { day: "Rabu", crew: ["Ahmad Fauzi", "Siti Rahma", "Doni Setiawan"] },
             { day: "Kamis", crew: ["Putri Melati", "Bayuangga", "Indah Permata"] },
-            { day: "Jumat", crew: ["Eko Prasetyo", "Maya Anggraini", "Fajar Nugraha"] }
+            { day: "Jumat", crew: ["Eko Prasetyo", "Maya Anggraini", "Fajar Nugraha"] },
+            { day: "Sabtu", crew: ["Budi Santoso", "Dewi Lestari", "Ahmad Fauzi"] },
+            { day: "Minggu", crew: ["Siti Aminah", "Putri Melati", "Rian Pratama"] }
         ];
 
         function loadWeeklySchedule() {
             try {
                 const saved = localStorage.getItem('piket-weekly-schedule');
-                if (saved) return JSON.parse(saved);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed)) {
+                        let changed = false;
+                        defaultWeeklySchedule.forEach(defItem => {
+                            if (!parsed.some(item => item.day === defItem.day)) {
+                                parsed.push({ day: defItem.day, crew: [...defItem.crew] });
+                                changed = true;
+                            }
+                        });
+                        if (changed) {
+                            localStorage.setItem('piket-weekly-schedule', JSON.stringify(parsed));
+                        }
+                        return parsed;
+                    }
+                }
             } catch (e) {}
             return defaultWeeklySchedule.map(item => ({ day: item.day, crew: [...item.crew] }));
         }
@@ -393,13 +414,10 @@
             }
         ];
 
-        // Mendapatkan hari ini secara otomatis (Simulasi atau Real)
-        // Untuk demo, kita tentukan index hari ini (misal 0 = Senin, atau ambil hari aktual)
+        // Mendapatkan hari ini secara otomatis (0 = Senin ... 5 = Sabtu, 6 = Minggu)
         function getTodayIndex() {
-            const d = new Date().getDay(); // 0 = Minggu, 1 = Senin, dst
-            // Jika Sabtu (6) atau Minggu (0), kita default ke Senin (0) atau tampilkan pesan libur
-            if (d === 0 || d === 6) return 0; // Default Senin untuk weekend
-            return d - 1; // 1(Senin) -> 0
+            const d = new Date().getDay(); // 0 = Minggu, 1 = Senin, ..., 6 = Sabtu
+            return d === 0 ? 6 : d - 1;
         }
 
         let activeDayIndex = getTodayIndex();
@@ -474,37 +492,180 @@
         let rotationOffsets = loadRotationOffsets();
         let editingPiketTypeIndex = null;
 
-        // Kumpulan Hadits Kebersihan & Kata Penyemangat Piket
+        // Kumpulan Hadits Kebersihan & Kata Penyemangat Piket + Karakter Chubby
+        const chubbyCharacters = {
+            mochi: {
+                name: "Mochi Sapu",
+                svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 shrink-0 floating-icon" aria-hidden="true">
+                    <ellipse cx="40" cy="46" rx="28" ry="24" fill="#ffe5ec" stroke="#4a5568" stroke-width="3"/>
+                    <ellipse cx="40" cy="24" rx="14" ry="8" fill="#ffb3c6" stroke="#4a5568" stroke-width="2.5"/>
+                    <circle cx="30" cy="44" r="3.2" fill="#374151"/>
+                    <circle cx="50" cy="44" r="3.2" fill="#374151"/>
+                    <circle cx="29" cy="43" r="1" fill="#fff"/>
+                    <circle cx="49" cy="43" r="1" fill="#fff"/>
+                    <ellipse cx="23" cy="50" rx="4.5" ry="2.8" fill="#ff8fab" opacity="0.8"/>
+                    <ellipse cx="57" cy="50" rx="4.5" ry="2.8" fill="#ff8fab" opacity="0.8"/>
+                    <path d="M35 51 Q40 56 45 51" fill="none" stroke="#374151" stroke-width="2.5" stroke-linecap="round"/>
+                    <text x="61" y="24" font-size="12">✨</text>
+                </svg>`
+            },
+            cat: {
+                name: "Kiko Kucing Chubby",
+                svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 shrink-0 floating-icon" aria-hidden="true">
+                    <polygon points="18,32 24,14 35,26" fill="#fde68a" stroke="#4a5568" stroke-width="3" stroke-linejoin="round"/>
+                    <polygon points="62,32 56,14 45,26" fill="#fde68a" stroke="#4a5568" stroke-width="3" stroke-linejoin="round"/>
+                    <ellipse cx="40" cy="48" rx="27" ry="23" fill="#fef3c7" stroke="#4a5568" stroke-width="3"/>
+                    <circle cx="30" cy="45" r="3.2" fill="#374151"/>
+                    <circle cx="50" cy="45" r="3.2" fill="#374151"/>
+                    <ellipse cx="22" cy="51" rx="4.5" ry="2.6" fill="#fca5a5" opacity="0.85"/>
+                    <ellipse cx="58" cy="51" rx="4.5" ry="2.6" fill="#fca5a5" opacity="0.85"/>
+                    <path d="M36 51 Q40 55 44 51" fill="none" stroke="#374151" stroke-width="2.5" stroke-linecap="round"/>
+                    <line x1="12" y1="47" x2="20" y2="48" stroke="#4a5568" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="68" y1="47" x2="60" y2="48" stroke="#4a5568" stroke-width="2" stroke-linecap="round"/>
+                    <text x="58" y="24" font-size="12">🧹</text>
+                </svg>`
+            },
+            bunny: {
+                name: "Boba Kelinci Gembul",
+                svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 shrink-0 floating-icon" aria-hidden="true">
+                    <ellipse cx="29" cy="20" rx="6.5" ry="15" fill="#d4f0fc" stroke="#4a5568" stroke-width="3"/>
+                    <ellipse cx="51" cy="20" rx="6.5" ry="15" fill="#d4f0fc" stroke="#4a5568" stroke-width="3"/>
+                    <ellipse cx="40" cy="50" rx="26" ry="21" fill="#e0f2fe" stroke="#4a5568" stroke-width="3"/>
+                    <circle cx="31" cy="47" r="3.2" fill="#374151"/>
+                    <circle cx="49" cy="47" r="3.2" fill="#374151"/>
+                    <ellipse cx="23" cy="53" rx="4.5" ry="2.6" fill="#f9a8d4" opacity="0.85"/>
+                    <ellipse cx="57" cy="53" rx="4.5" ry="2.6" fill="#f9a8d4" opacity="0.85"/>
+                    <path d="M36 53 Q40 57 44 53" fill="none" stroke="#374151" stroke-width="2.5" stroke-linecap="round"/>
+                    <text x="60" y="28" font-size="12">🌸</text>
+                </svg>`
+            },
+            bear: {
+                name: "Milo Beruang Bulat",
+                svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 shrink-0 floating-icon" aria-hidden="true">
+                    <circle cx="21" cy="28" r="8" fill="#fed7aa" stroke="#4a5568" stroke-width="3"/>
+                    <circle cx="59" cy="28" r="8" fill="#fed7aa" stroke="#4a5568" stroke-width="3"/>
+                    <ellipse cx="40" cy="48" rx="27" ry="23" fill="#ffedd5" stroke="#4a5568" stroke-width="3"/>
+                    <ellipse cx="40" cy="52" rx="10" ry="7" fill="#fff" opacity="0.85"/>
+                    <circle cx="30" cy="43" r="3.2" fill="#374151"/>
+                    <circle cx="50" cy="43" r="3.2" fill="#374151"/>
+                    <ellipse cx="22" cy="49" rx="4.5" ry="2.6" fill="#fda4af" opacity="0.85"/>
+                    <ellipse cx="58" cy="49" rx="4.5" ry="2.6" fill="#fda4af" opacity="0.85"/>
+                    <path d="M36 52 Q40 56 44 52" fill="none" stroke="#374151" stroke-width="2.5" stroke-linecap="round"/>
+                    <text x="58" y="22" font-size="12">⭐</text>
+                </svg>`
+            },
+            frog: {
+                name: "Kero Kodok Gemoy",
+                svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 shrink-0 floating-icon" aria-hidden="true">
+                    <circle cx="26" cy="30" r="9" fill="#bbf7d0" stroke="#4a5568" stroke-width="3"/>
+                    <circle cx="54" cy="30" r="9" fill="#bbf7d0" stroke="#4a5568" stroke-width="3"/>
+                    <ellipse cx="40" cy="50" rx="28" ry="20" fill="#dcfce7" stroke="#4a5568" stroke-width="3"/>
+                    <circle cx="26" cy="30" r="3.5" fill="#374151"/>
+                    <circle cx="54" cy="30" r="3.5" fill="#374151"/>
+                    <ellipse cx="22" cy="52" rx="5" ry="2.8" fill="#fda4af" opacity="0.85"/>
+                    <ellipse cx="58" cy="52" rx="5" ry="2.8" fill="#fda4af" opacity="0.85"/>
+                    <path d="M33 53 Q40 59 47 53" fill="none" stroke="#374151" stroke-width="2.5" stroke-linecap="round"/>
+                    <text x="60" y="22" font-size="12">🌿</text>
+                </svg>`
+            },
+            cloud: {
+                name: "Puffy Awan Segar",
+                svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 shrink-0 floating-icon" aria-hidden="true">
+                    <path d="M22 58 Q12 58 12 47 Q12 37 22 36 Q25 23 39 23 Q52 23 56 35 Q68 36 68 47 Q68 58 56 58 Z" fill="#f3e8ff" stroke="#4a5568" stroke-width="3" stroke-linejoin="round"/>
+                    <circle cx="31" cy="44" r="3" fill="#374151"/>
+                    <circle cx="49" cy="44" r="3" fill="#374151"/>
+                    <ellipse cx="24" cy="49" rx="4" ry="2.4" fill="#f9a8d4" opacity="0.85"/>
+                    <ellipse cx="56" cy="49" rx="4" ry="2.4" fill="#f9a8d4" opacity="0.85"/>
+                    <path d="M36 49 Q40 53 44 49" fill="none" stroke="#374151" stroke-width="2.5" stroke-linecap="round"/>
+                    <text x="58" y="24" font-size="12">💧</text>
+                </svg>`
+            }
+        };
+
         const motivationQuotes = [
             {
                 arabic: "الطُّهُورُ شَطْرُ الْإِيمَانِ",
                 hadith: "“Kesucian (kebersihan) adalah sebagian dari iman.”",
                 source: "HR. Muslim",
+                mascot: "mochi",
                 pepTalk: "Niatkan pegang sapu hari ini sebagai ibadah! Pondok bersih, hati tenang, pahala pun mengalir. 🧹✨"
             },
             {
                 arabic: "إِنَّ اللَّهَ طَيِّبٌ يُحِبُّ الطَّيِّبَ نَظِيفٌ يُحِبُّ النَّظَافَةَ",
                 hadith: "“Sesungguhnya Allah itu Maha Baik dan mencintai kebaikan, Maha Bersih dan mencintai kebersihan.”",
                 source: "HR. Tirmidzi",
+                mascot: "cat",
                 pepTalk: "Semangat piket! Merapikan kamar, dapur, dan halaman bukan beban, tapi cara mengundang berkah. 🌸💪"
             },
             {
                 arabic: "إِمَاطَةُ الْأَذَى عَنِ الطَّرِيقِ صَدَقَةٌ",
                 hadith: "“Menyingkirkan gangguan (sampah/duri) dari jalan adalah sedekah.”",
                 source: "HR. Bukhari & Muslim",
+                mascot: "frog",
                 pepTalk: "Satu sampah yang kamu pungut hari ini bisa jadi sedekah paling mudah dan penuh senyum! 😊🌿"
             },
             {
                 arabic: "خَيْرُ النَّاسِ أَنْفَعُهُمْ لِلنَّاسِ",
                 hadith: "“Sebaik-baik manusia adalah yang paling bermanfaat bagi orang lain.”",
                 source: "HR. Ahmad & Thabrani",
+                mascot: "bunny",
                 pepTalk: "Kerja bareng tim piket hari ini bikin semua santri nyaman belajar dan beribadah. Yuk kompak! 🤝✨"
             },
             {
                 arabic: "أَحَبُّ الْأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ",
                 hadith: "“Amalan yang paling dicintai Allah adalah amalan yang rutin (istiqomah) walaupun sedikit.”",
                 source: "HR. Bukhari & Muslim",
+                mascot: "bear",
                 pepTalk: "Walau piket cuma sebentar tiap hari, kalau istiqomah hasilnya luar biasa rapi dan adem! 🌟🧹"
+            },
+            {
+                arabic: "وَاللَّهُ فِي عَوْنِ الْعَبْدِ مَا كَانَ الْعَبْدُ فِي عَوْنِ أَخِيهِ",
+                hadith: "“Allah senantiasa menolong seorang hamba selama hamba tersebut menolong saudaranya.”",
+                source: "HR. Muslim",
+                mascot: "cloud",
+                pepTalk: "Kalau area piketmu sudah beres, yuk bantu teman satu regu! Gotong royong bikin kerjaan cepat tuntas. 💧🌈"
+            },
+            {
+                arabic: "الْمُؤْمِنُ لِلْمُؤْمِنِ كَالْبُنْيَانِ يَشُدُّ بَعْضُهُ بَعْضًا",
+                hadith: "“Seorang mukmin dengan mukmin lainnya bagaikan satu bangunan yang saling menguatkan.”",
+                source: "HR. Bukhari & Muslim",
+                mascot: "mochi",
+                pepTalk: "Regu piket yang solid itu seperti bangunan kokoh—kalau saling bantu, ruangan langsung kinclong! 🏰✨"
+            },
+            {
+                arabic: "تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ",
+                hadith: "“Senyummu di hadapan saudaramu adalah sedekah bagimu.”",
+                source: "HR. Tirmidzi",
+                mascot: "cat",
+                pepTalk: "Piket sambil senyum ceria bikin suasana asrama jadi hangat dan jauh dari rasa malas! 😄🌸"
+            },
+            {
+                arabic: "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ",
+                hadith: "“Sesungguhnya setiap amal perbuatan itu tergantung pada niatnya.”",
+                source: "HR. Bukhari & Muslim",
+                mascot: "bunny",
+                pepTalk: "Mulai piket dengan Bismillah dan niat ikhlas karena Allah—capeknya berubah jadi pahala besar! 🤲💫"
+            },
+            {
+                arabic: "الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ",
+                hadith: "“Muslim sejati adalah yang membuat sesama merasa aman dan nyaman dari lisan serta tangannya.”",
+                source: "HR. Bukhari & Muslim",
+                mascot: "bear",
+                pepTalk: "Tangan yang rajin menyapu dan merapikan barang teman adalah tangan yang membawa kenyamanan! 🧸🧹"
+            },
+            {
+                arabic: "مَنْ لَا يَرْحَمُ لَا يُرْحَمُ",
+                hadith: "“Barang siapa tidak menyayangi, maka ia tidak akan disayangi.”",
+                source: "HR. Bukhari & Muslim",
+                mascot: "frog",
+                pepTalk: "Sayangi lingkungan kamar dan halaman kita dengan menjaganya tetap bersih, asri, dan bebas sampah! 🌱💚"
+            },
+            {
+                arabic: "طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ",
+                hadith: "“Menuntut ilmu itu wajib atas setiap muslim.”",
+                source: "HR. Ibnu Majah",
+                mascot: "cloud",
+                pepTalk: "Kelas dan kamar yang bersih bikin pikiran segar, hafalan lancar, dan belajar makin fokus! 📚✨"
             }
         ];
 
@@ -514,6 +675,7 @@
             const box = document.getElementById('motivation-card-body');
             if (!box) return;
             const item = motivationQuotes[currentQuoteIndex];
+            const mascot = chubbyCharacters[item.mascot] || chubbyCharacters.mochi;
             box.innerHTML = `
                 <div class="bg-white/90 dark:bg-slate-800/90 border-2 border-gray-700 dark:border-slate-600 p-4 rounded-2xl shadow-[2px_2px_0px_#4a5568] dark:shadow-[2px_2px_0px_#020617] space-y-2">
                     <p class="text-right text-lg sm:text-xl font-bold text-emerald-700 dark:text-emerald-300 leading-relaxed" dir="rtl">
@@ -522,12 +684,23 @@
                     <p class="text-xs sm:text-sm font-bold text-gray-800 dark:text-slate-100 italic">
                         ${item.hadith}
                     </p>
-                    <span class="inline-block bg-pastelYellow dark:bg-amber-900/60 dark:text-amber-200 border border-gray-700 dark:border-slate-600 px-2.5 py-0.5 rounded-full text-[11px] font-cute font-bold">
-                        📖 ${item.source}
-                    </span>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                        <span class="inline-block bg-pastelYellow dark:bg-amber-900/60 dark:text-amber-200 border border-gray-700 dark:border-slate-600 px-2.5 py-0.5 rounded-full text-[11px] font-cute font-bold">
+                            📖 ${item.source}
+                        </span>
+                        <span class="text-[11px] font-cute font-bold text-gray-500 dark:text-slate-400">
+                            Kutipan ${currentQuoteIndex + 1} / ${motivationQuotes.length}
+                        </span>
+                    </div>
                 </div>
-                <div class="bg-pastelCream dark:bg-slate-900/80 border-2 border-dashed border-gray-700 dark:border-slate-500 p-3 rounded-xl text-xs sm:text-sm font-semibold text-gray-700 dark:text-slate-200">
-                    💬 <strong>Penyemangat Hari Ini:</strong> ${item.pepTalk}
+                <div class="bg-pastelCream dark:bg-slate-900/80 border-2 border-dashed border-gray-700 dark:border-slate-500 p-3.5 rounded-2xl flex items-center gap-3">
+                    <div class="flex flex-col items-center shrink-0">
+                        ${mascot.svg}
+                        <span class="text-[10px] font-cute font-bold text-rose-600 dark:text-rose-300 mt-0.5">${mascot.name}</span>
+                    </div>
+                    <div class="text-xs sm:text-sm font-semibold text-gray-700 dark:text-slate-200">
+                        💬 <strong>Penyemangat Hari Ini:</strong> ${item.pepTalk}
+                    </div>
                 </div>
             `;
         }
@@ -573,20 +746,28 @@
             syncThemeUI();
         }
 
-        // Fungsi Ganti Tab
-        function switchTab(tabName) {
+        // Fungsi Ganti Tab (menggunakan bottom nav)
+        function switchTab(tabName, scrollTop = false) {
             const tabs = ['today', 'history', 'manage', 'santri'];
             tabs.forEach(t => {
                 const el = document.getElementById(`tab-${t}`);
-                const btn = document.getElementById(`btn-${t}`);
-                if (t === tabName) {
+                const bnav = document.getElementById(`bnav-${t}`);
+                const isActive = t === tabName;
+                if (isActive) {
                     el.classList.remove('hidden');
-                    btn.className = "btn-cute px-5 py-2.5 rounded-xl font-cute bg-pastelGreen dark:bg-emerald-700 text-gray-800 dark:text-white text-sm sm:text-base font-bold flex items-center gap-2";
+                    if (bnav) {
+                        bnav.className = "btn-cute py-2 px-1 rounded-xl font-cute bg-pastelGreen dark:bg-emerald-700 text-gray-800 dark:text-white text-[11px] sm:text-xs font-bold flex flex-col items-center justify-center gap-0.5";
+                    }
                 } else {
                     el.classList.add('hidden');
-                    btn.className = "btn-cute px-5 py-2.5 rounded-xl font-cute bg-white dark:bg-slate-800 text-gray-800 dark:text-slate-200 text-sm sm:text-base font-bold flex items-center gap-2";
+                    if (bnav) {
+                        bnav.className = "py-2 px-1 rounded-xl font-cute bg-transparent text-gray-600 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-700/60 text-[11px] sm:text-xs font-bold flex flex-col items-center justify-center gap-0.5 transition-colors";
+                    }
                 }
             });
+            if (scrollTop) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
         }
 
         let openAreaEditorIndex = null;
